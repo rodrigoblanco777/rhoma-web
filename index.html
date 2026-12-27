@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1E3F5A">
+  <title>Rhoma Estudio Creativo | Sistemas Web, IA Práctica y Merchandising en Puerto Iguazú</title>
+  <meta name="description" content="Transformamos negocios en Puerto Iguazú, Misiones con sistemas web, herramientas digitales, IA práctica con abono mensual claro, papelería corporativa y merchandising personalizado. Más de 15 años de trayectoria local.">
+  <link rel="canonical" href="https://www.rhoma.com.ar/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://www.rhoma.com.ar/">
+  <meta property="og:title" content="Rhoma Estudio Creativo | Puerto Iguazú, Misiones">
+  <meta property="og:description" content="Sistemas web, herramientas digitales e IA práctica llave en mano con abono mensual claro y soporte local. Caso real: Cámara de Comercio de Iguazú (CCI).">
+  <meta property="og:image" content="https://www.rhoma.com.ar/assets/img/imagotipo.png">
+
+  <!-- Google Fonts: Montserrat (700) & Inter (400/500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Cloudflare Turnstile: descomentar en producción junto con el widget del formulario -->
+  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Header Fijo -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Rhoma Estudio Creativo - Inicio">
+        <img
+          src="assets/img/imagotipo.png"
+          alt="Rhoma Estudio Creativo"
+          class="brand__logo"
+          id="brand-logo"
+          width="172"
+          height="42"
+        >
+        <span class="brand__fallback" id="brand-fallback" hidden>
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="30" height="30" rx="5" fill="#1E3F5A"/>
+              <path d="M9 21V9H16.2C18.5 9 20 10.3 20 12.4C20 14 19 15.1 17.4 15.5L20.4 21H17.1L14.5 16H11.9V21H9ZM11.9 13.7H15.6C16.6 13.7 17.1 13.2 17.1 12.4C17.1 11.6 16.6 11.2 15.6 11.2H11.9V13.7Z" fill="#FFFFFF"/>
+              <rect x="20" y="19" width="4" height="4" rx="1" fill="#E76829"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">RHOMA</span>
+            <span class="brand__sub">ESTUDIO CREATIVO</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a href="#soluciones" class="nav__link">Soluciones</a></li>
+          <li><a href="#caso-cci" class="nav__link">Caso CCI</a></li>
+          <li><a href="#papeleria-merch" class="nav__link">Papelería &amp; Merch</a></li>
+          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
+        </ul>
+        <a href="#contacto" class="btn btn--accent btn--sm nav__cta">Pedir Diagnóstico</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="menu-toggle__icon menu-toggle__icon--open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="menu-toggle__icon menu-toggle__icon--close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#soluciones" class="mobile-menu__link">Soluciones</a>
+        <a href="#caso-cci" class="mobile-menu__link">Caso CCI</a>
+        <a href="#papeleria-merch" class="mobile-menu__link">Papelería &amp; Merch</a>
+        <a href="#nosotros" class="mobile-menu__link">Nosotros</a>
+        <a href="#contacto" class="btn btn--accent btn--block">Pedir Diagnóstico</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- HERO: Rhoma Digital -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Rhoma Digital · Puerto Iguazú, Misiones</span>
+          <h1 class="hero__title">Transformamos negocios con sistemas web, herramientas digitales e IA práctica</h1>
+          <p class="hero__lead">
+            Implementaciones concretas para comercios, hoteles, gastronomía e instituciones. Trabajamos con un <strong>abono mensual claro</strong>, carga inicial incluida y <strong>soporte local directo</strong> en Iguazú.
+          </p>
+
+          <div class="hero__actions">
+            <a
+              href="https://wa.me/5493757465632?text=Hola%20Rhoma%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito%20de%2015%20min%20para%20mi%20negocio."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--accent btn--lg"
+              data-whatsapp-link
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Agendar diagnóstico gratuito (15 min)
+            </a>
+            <a href="#caso-cci" class="btn btn--outline btn--lg">
+              Ver caso real: CCI
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="hero__meta" aria-label="Puntos clave">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Abono mensual previsible
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Carga inicial y capacitación
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              +15 años en Iguazú
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero__panel" aria-label="Cómo trabajamos">
+          <div class="process-card">
+            <div class="process-card__head">
+              <span class="process-card__kicker">Metodología B2B</span>
+              <h2 class="process-card__title">De la idea al sistema funcionando</h2>
+            </div>
+
+            <ol class="process-list">
+              <li class="process-list__item">
+                <span class="process-list__num">01</span>
+                <div>
+                  <strong>Diagnóstico breve (15 min)</strong>
+                  <p>Relevamos cómo vendés, atendés y gestionás hoy para detectar mejoras inmediatas.</p>
+                </div>
+              </li>
+              <li class="process-list__item">
+                <span class="process-list__num">02</span>
+                <div>
+                  <strong>Implementación llave en mano</strong>
+                  <p>Desarrollamos, cargamos tu información y capacitamos a tu equipo para salir operando.</p>
+                </div>
+              </li>
+              <li class="process-list__item">
+                <span class="process-list__num">03</span>
+                <div>
+                  <strong>Soporte y evolución con IA</strong>
+                  <p>Acompañamiento mensual local con mejoras continuas y automatizaciones prácticas.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="process-card__foot">
+              <span>Caso testigo activo</span>
+              <strong>Cámara de Comercio de Iguazú</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROPUESTA DE VALOR -->
+    <section class="section section--alt" id="propuesta" aria-labelledby="propuesta-titulo">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Propuesta de valor</span>
+          <h2 class="section__title" id="propuesta-titulo">Tecnología clara, sin vueltas técnicas</h2>
+          <p class="section__desc">
+            Nos ocupamos del diseño, la puesta en marcha y el mantenimiento para que puedas enfocarte en atender clientes y hacer crecer tu negocio.
+          </p>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Llave en mano con carga y capacitación</h3>
+            <p class="card__text">
+              Entregamos tu sistema listo para usar. Realizamos la carga inicial de contenidos y capacitamos a tu equipo para que lo aproveche desde el primer día.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+                <line x1="6" y1="15" x2="10" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Sin inversiones gigantes / abono mensual</h3>
+            <p class="card__text">
+              Evitás desembolsos iniciales desmedidos. Accedés a tu plataforma profesional mediante un abono mensual transparente con soporte, hosting y actualizaciones.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Respaldo local de más de 15 años</h3>
+            <p class="card__text">
+              Somos parte del entramado comercial de Puerto Iguazú. Respondemos rápido, nos podemos reunir en persona y conocemos la dinámica del turismo y el comercio local.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES POR RUBRO -->
+    <section class="section" id="soluciones" aria-labelledby="soluciones-titulo">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Soluciones por Rubro</span>
+          <h2 class="section__title" id="soluciones-titulo">Elegí el plan que se adapta a tu operación</h2>
+          <p class="section__desc">
+            Tres líneas modulares diseñadas para resolver necesidades concretas, escalables a medida que crece tu empresa o institución.
+          </p>
+        </header>
+
+        <div class="grid grid--3 plans-grid">
+          <!-- Plan 1 -->
+          <article class="plan-card reveal">
+            <div class="plan-card__top">
+              <span class="plan-card__step">Plan 01</span>
+              <span class="badge">Presencia Activa</span>
+            </div>
+            <h3 class="plan-card__title">Comercios y Servicios</h3>
+            <p class="plan-card__subtitle">Ideal para profesionales, estudios, tiendas y pymes que necesitan vender y atender mejor online.</p>
+            <ul class="check-list">
+              <li>Web institucional o catálogo rápido mobile-first</li>
+              <li>Botón directo a WhatsApp y consultas ordenadas</li>
+              <li>Optimización para aparecer en búsquedas locales</li>
+              <li>Herramientas prácticas de IA para respuestas y textos</li>
+              <li>Mantenimiento, seguridad y soporte mensual</li>
+            </ul>
+            <a
+              href="#contacto"
+              class="btn btn--outline btn--block plan-card__cta"
+              data-select-rubro="Comercios y Servicios — Presencia Activa"
+            >
+              Consultar Presencia Activa
+            </a>
+          </article>
+
+          <!-- Plan 2 -->
+          <article class="plan-card plan-card--featured reveal">
+            <div class="plan-card__top">
+              <span class="plan-card__step">Plan 02</span>
+              <span class="badge badge--navy">Gestión y Reservas</span>
+            </div>
+            <h3 class="plan-card__title">Hoteles y Gastronomía</h3>
+            <p class="plan-card__subtitle">Pensado para alojamientos, restaurantes y operadores turísticos de Iguazú que buscan agilidad directa.</p>
+            <ul class="check-list">
+              <li>Carta digital con QR o fichas claras de habitaciones</li>
+              <li>Flujo ágil de reservas y pedidos sin intermediarios</li>
+              <li>Asistencia con IA práctica para dudas frecuentes</li>
+              <li>Actualizaciones rápidas de tarifas y temporada</li>
+              <li>Acompañamiento local en picos de demanda</li>
+            </ul>
+            <a
+              href="#contacto"
+              class="btn btn--primary btn--block plan-card__cta"
+              data-select-rubro="Hoteles y Gastronomía — Gestión y Reservas"
+            >
+              Consultar Gestión y Reservas
+            </a>
+          </article>
+
+          <!-- Plan 3 -->
+          <article class="plan-card reveal">
+            <div class="plan-card__top">
+              <span class="plan-card__step">Plan 03</span>
+              <span class="badge">Sistema Integral</span>
+            </div>
+            <h3 class="plan-card__title">Clubes e Instituciones</h3>
+            <p class="plan-card__subtitle">Arquitectura completa para cámaras, asociaciones, clubes y entidades que gestionan socios.</p>
+            <ul class="check-list">
+              <li>Plataforma web / PWA instalable en el celular</li>
+              <li>Credencial digital con código QR de validación</li>
+              <li>Portal de socios, avisos, beneficios y documentos</li>
+              <li>Módulos a medida (ej. bolsa de empleo o eventos)</li>
+              <li>Carga inicial, capacitación y soporte continuo</li>
+            </ul>
+            <a
+              href="#contacto"
+              class="btn btn--outline btn--block plan-card__cta"
+              data-select-rubro="Clubes e Instituciones — Sistema Integral"
+            >
+              Consultar Sistema Integral
+            </a>
+          </article>
+        </div>
+
+        <!-- Franja Cupo Fundadores Iguazú -->
+        <div class="founders-banner reveal" role="region" aria-label="Cupo Fundadores Iguazú">
+          <div class="founders-banner__content">
+            <span class="founders-banner__tag">Cupo limitado · Lanzamiento local</span>
+            <h3 class="founders-banner__title">Cupo Fundadores Iguazú (primeros 5 negocios)</h3>
+            <p class="founders-banner__text">
+              Los primeros 5 negocios de Puerto Iguazú acceden a puesta en marcha bonificada y tarifa preferencial congelada durante el primer semestre.
+            </p>
+          </div>
+          <a
+            href="#contacto"
+            class="btn btn--accent btn--lg founders-banner__cta"
+            data-select-rubro="Cupo Fundadores Iguazú"
+            data-prefill-consulta="Hola, quiero consultar disponibilidad para el Cupo Fundadores Iguazú (primeros 5 negocios)."
+          >
+            Reservar mi lugar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASO DE ÉXITO CCI -->
+    <section class="section section--alt" id="caso-cci" aria-labelledby="cci-titulo">
+      <div class="container">
+        <div class="cci-layout">
+          <div class="cci-info">
+            <span class="eyebrow">Caso de éxito real · Puerto Iguazú</span>
+            <h2 class="section__title" id="cci-titulo">Cámara de Comercio de Iguazú (CCI)</h2>
+            <p class="section__desc cci-info__desc">
+              Desarrollamos e implementamos una plataforma institucional pensada para el uso diario desde el celular, acercando beneficios concretos a cada socio y fortaleciendo el vínculo entre comercios locales.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="feature-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>PWA instalable</h3>
+                  <p>Se instala en la pantalla del teléfono como una app liviana, sin descargas pesadas en tiendas.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                    <rect x="14" y="14" width="3" height="3"/>
+                    <line x1="21" y1="14" x2="21" y2="21"/>
+                    <line x1="14" y1="21" x2="18" y2="21"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Credencial QR</h3>
+                  <p>Identificación digital verificable al instante para socios y comercios adheridos.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Portal de socios</h3>
+                  <p>Espacio centralizado con novedades, beneficios activos y accesos institucionales clave.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Bolsa de empleo</h3>
+                  <p>Herramienta directa que conecta búsquedas de empresas locales con talento de Iguazú.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capturas reales de celular de la plataforma CCI -->
+          <div class="cci-phones" aria-label="Vista previa de 3 pantallas de la plataforma CCI">
+            <figure class="phone-slot reveal">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <img
+                  src="assets/img/cci-1.png"
+                  alt="Pantalla de inicio PWA instalable de la Cámara de Comercio de Iguazú"
+                  class="phone-shot"
+                  width="243"
+                  height="539"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption>01 · Inicio &amp; PWA instalable</figcaption>
+            </figure>
+
+            <figure class="phone-slot reveal">
+              <div class="phone-frame phone-frame--accent">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <img
+                  src="assets/img/cci-2.png"
+                  alt="Credencial digital con código QR de socio activo de la CCI"
+                  class="phone-shot"
+                  width="245"
+                  height="538"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption>02 · Credencial QR digital</figcaption>
+            </figure>
+
+            <figure class="phone-slot reveal">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <img
+                  src="assets/img/cci-3.png"
+                  alt="Portal de socios y bolsa de empleo Talento Iguazú de la CCI"
+                  class="phone-shot"
+                  width="243"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption>03 · Portal &amp; Bolsa de Empleo</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RHOMA ESTUDIO CREATIVO: Papelería & Merch -->
+    <section class="section" id="papeleria-merch" aria-labelledby="merch-titulo">
+      <div class="container">
+        <div class="merch-panel reveal">
+          <div class="merch-panel__intro">
+            <span class="eyebrow eyebrow--accent">Rhoma Estudio Creativo · Papelería &amp; Merch</span>
+            <h2 class="section__title" id="merch-titulo">Tu marca también presente en el mundo físico</h2>
+            <p class="section__desc">
+              Complementamos tus soluciones digitales con papelería comercial y merchandising personalizado, con terminación cuidada y producción orientada a empresas, hoteles, comercios y eventos.
+            </p>
+            <a
+              href="https://basenegocio.com/catalogo/rhoma-estudiocreativo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--accent btn--lg merch-panel__cta"
+            >
+              Ver catálogo online
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="merch-grid">
+            <article class="merch-item">
+              <div class="merch-item__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <h3>Agendas</h3>
+              <p>Agendas corporativas y cuadernos personalizados para equipos, regalos empresariales y clientes.</p>
+            </article>
+
+            <article class="merch-item">
+              <div class="merch-item__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                  <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+              </div>
+              <h3>Stickers</h3>
+              <p>Etiquetas adhesivas, troquelados y piezas de identidad para packaging, vidrieras y promociones.</p>
+            </article>
+
+            <article class="merch-item">
+              <div class="merch-item__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <line x1="6" y1="10" x2="14" y2="10"/>
+                  <line x1="6" y1="14" x2="10" y2="14"/>
+                </svg>
+              </div>
+              <h3>Tarjetas</h3>
+              <p>Tarjetas personales, institucionales, carpetas y papelería comercial alineada a tu marca.</p>
+            </article>
+
+            <article class="merch-item">
+              <div class="merch-item__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </div>
+              <h3>Merchandising</h3>
+              <p>Artículos promocionales y regalos corporativos personalizados para eventos y fidelización.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAYECTORIA (Rhoma Textil) + CONTACTO -->
+    <section class="section section--alt" id="nosotros" aria-labelledby="nosotros-titulo">
+      <div class="container contact-layout">
+        <div class="about-col">
+          <span class="eyebrow">Trayectoria · +15 años en Iguazú</span>
+          <h2 class="section__title" id="nosotros-titulo">De Rhoma Textil a soluciones digitales integrales</h2>
+          <p class="section__desc about-col__desc">
+            Desde hace más de <strong>15 años en Puerto Iguazú</strong> acompañamos a comercios, empresas, hoteles e instituciones con trabajo serio y trato directo. Nacimos con <strong>Rhoma Textil</strong>, consolidamos la producción gráfica y promocional con <strong>Rhoma Estudio Creativo</strong> y hoy sumamos <strong>Rhoma Digital</strong> para integrar tecnología, web e IA práctica bajo el mismo respaldo local.
+          </p>
+
+          <ul class="timeline" aria-label="Unidades y trayectoria de Rhoma">
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div>
+                <strong>Rhoma Textil</strong>
+                <p>Más de 15 años de trayectoria local en indumentaria y respaldo comercial.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot timeline__dot--accent" aria-hidden="true"></span>
+              <div>
+                <strong>Rhoma Estudio Creativo</strong>
+                <p>Agendas, stickers, tarjetas, papelería comercial y merchandising personalizado.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div>
+                <strong>Rhoma Digital</strong>
+                <p>Sistemas web, PWA instalables, automatización e IA práctica con abono mensual.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="location-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Puerto Iguazú, Misiones, Argentina · <strong>www.rhoma.com.ar</strong></span>
+          </div>
+        </div>
+
+        <!-- Formulario de Contacto -->
+        <div class="contact-card" id="contacto">
+          <div class="contact-card__head">
+            <span class="eyebrow eyebrow--accent">Contacto directo</span>
+            <h2 class="contact-card__title">Pedí tu diagnóstico gratuito</h2>
+            <p class="contact-card__desc">Completá tus datos y te contactamos para coordinar una charla de 15 minutos sin compromiso.</p>
+          </div>
+
+          <form class="form" id="contact-form" novalidate>
+            <div class="form__group">
+              <label for="nombre" class="form__label">Nombre <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form__input"
+                placeholder="Ej: Martín González"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form__group">
+              <label for="rubro" class="form__label">Rubro <span aria-hidden="true">*</span></label>
+              <select id="rubro" name="rubro" class="form__input form__select" required>
+                <option value="" disabled selected>Seleccioná una opción</option>
+                <option value="Comercios y Servicios — Presencia Activa">Comercios y Servicios — Presencia Activa</option>
+                <option value="Hoteles y Gastronomía — Gestión y Reservas">Hoteles y Gastronomía — Gestión y Reservas</option>
+                <option value="Clubes e Instituciones — Sistema Integral">Clubes e Instituciones — Sistema Integral</option>
+                <option value="Cupo Fundadores Iguazú">Cupo Fundadores Iguazú (primeros 5 negocios)</option>
+                <option value="Papelería & Merchandising">Papelería &amp; Merchandising</option>
+                <option value="Otro">Otro / Consulta general</option>
+              </select>
+            </div>
+
+            <div class="form__group">
+              <label for="consulta" class="form__label">Consulta <span aria-hidden="true">*</span></label>
+              <textarea
+                id="consulta"
+                name="consulta"
+                class="form__input form__textarea"
+                rows="4"
+                placeholder="Contanos brevemente qué necesitás resolver o mejorar en tu negocio..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Contenedor preparado para Cloudflare Turnstile -->
+            <div class="turnstile-box" aria-label="Verificación de seguridad">
+              <!--
+                En producción, reemplazá REEMPLAZAR_CON_TURNSTILE_SITE_KEY por tu Site Key real
+                y descomentá el script de challenges.cloudflare.com en el <head>.
+              -->
+              <div
+                class="cf-turnstile"
+                id="cf-turnstile"
+                data-sitekey="REEMPLAZAR_CON_TURNSTILE_SITE_KEY"
+                data-theme="light"
+                data-language="es"
+              ></div>
+              <div class="turnstile-placeholder" id="turnstile-placeholder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Protección anti-spam preparada para <strong>Cloudflare Turnstile</strong></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--accent btn--block btn--lg" id="form-submit">
+              Enviar consulta
+            </button>
+
+            <div class="form__status" id="form-status" role="status" aria-live="polite" hidden></div>
+
+            <p class="form__note">
+              ¿Preferís respuesta inmediata?
+              <a
+                href="https://wa.me/5493757465632?text=Hola%20Rhoma%2C%20quiero%20hacer%20una%20consulta."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+                data-whatsapp-link
+              >Escribinos por WhatsApp</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Limpio -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo-text">
+            <span class="footer__brand-mark" aria-hidden="true"></span>
+            <span>RHOMA ESTUDIO CREATIVO</span>
+          </div>
+          <p class="footer__desc">
+            Sistemas web, herramientas digitales, IA práctica, papelería corporativa y merchandising personalizado desde Puerto Iguazú, Misiones.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Secciones</h3>
+          <ul class="footer__links">
+            <li><a href="#soluciones">Soluciones por Rubro</a></li>
+            <li><a href="#caso-cci">Caso de Éxito CCI</a></li>
+            <li><a href="#papeleria-merch">Papelería &amp; Merch</a></li>
+            <li><a href="#nosotros">Trayectoria</a></li>
+            <li><a href="#contacto">Pedir Diagnóstico</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Contacto &amp; Catálogo</h3>
+          <ul class="footer__links">
+            <li>Puerto Iguazú, Misiones, Argentina</li>
+            <li><a href="https://www.rhoma.com.ar">www.rhoma.com.ar</a></li>
+            <li>
+              <a
+                href="https://basenegocio.com/catalogo/rhoma-estudiocreativo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Catálogo Papelería &amp; Merch</a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/5493757465632?text=Hola%20Rhoma%2C%20quiero%20coordinar%20un%20diagn%C3%B3stico%20gratuito."
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp-link
+              >WhatsApp Diagnóstico (15 min)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year">2026</span> Rhoma Estudio Creativo. Todos los derechos reservados.</p>
+        <p>Puerto Iguazú · Misiones · Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
