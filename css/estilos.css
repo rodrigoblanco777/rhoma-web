@@ -1183,6 +1183,19 @@ textarea {
   gap: 6px;
 }
 
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.form__hint {
+  margin-top: -8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
 .form__label {
   font-size: 0.875rem;
   font-weight: 500;
@@ -1411,6 +1424,11 @@ textarea {
 
   .merch-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form__row {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
 
   .footer__bottom {

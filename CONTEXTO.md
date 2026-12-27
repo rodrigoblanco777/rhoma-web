@@ -65,5 +65,6 @@ rhoma-web/
 - [x] Crear backend `worker/index.js` (`/api/contacto` y `/api/health`) con flujo exclusivo **Resend** y configurarlo en `wrangler.jsonc`.
 - [x] Cargar Site Key real de **Cloudflare Turnstile** (`0x4AAAAAAHEhAMNq-oiSGjyW`) en `index.html`.
 - [x] Definir el envío de correo con **Resend** (`contacto@rhoma.com.ar` → `rodrigo.blanco@rhoma.com.ar`) para preservar los registros MX de Google Workspace en `rhoma.com.ar`.
-- [ ] **Paso manual en Cloudflare Dashboard (Secrets del Worker `rhoma-web`):** en *Settings → Variables and Secrets*, cargar `TURNSTILE_SECRET_KEY` (Secret Key de Turnstile) y `RESEND_API_KEY` (API Key de Resend con `rhoma.com.ar` verificado).
-- [ ] *(Opcional)* Reemplazar `cci-2.png` y `cci-3.png` si se desean ocultar datos visibles (CUIT y correo de prueba).
+- [x] **Formulario comercial completo:** solicita `Nombre`, `WhatsApp o Teléfono` y/o `Correo electrónico` (al menos uno obligatorio), `Rubro` y `Consulta`. El Worker genera enlace directo `https://wa.me/...` si hay teléfono y envía `reply_to` a Resend si hay email válido.
+- [x] **Capturas CCI anonimizadas:** se ocultó el CUIT visible en `cci-2.png` y los datos de prueba en `cci-3.png` manteniendo los nombres originales.
+- [x] **Secrets activos en Cloudflare Workers (`rhoma-web`):** `TURNSTILE_SECRET_KEY` y `RESEND_API_KEY` cargados y probados en vivo (correo llegando correctamente).

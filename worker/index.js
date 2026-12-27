@@ -57,11 +57,71 @@ function cleanMultiline(value, maxLen) {
     .slice(0, maxLen);
 }
 
-function buildPlainTextEmail({ nombre, rubro, consulta, ip, timestamp }) {
-  return [
+function isValidEmail(value) {
+  return Boolean(value) && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+function normalizeWhatsAppDigits(rawPhone) {
+  let digits = String(rawPhone || '').replace(/\D/g, '');
+  if (!digits) return '';
+
+  // Quitar prefijo internacional 00
+  if (digits.startsWith('00')) {
+    digits = digits.slice(2);
+  }
+
+  // Argentina: si empieza con 0 (ej. 03757465632 o 0375715465632)
+  if (digits.startsWith('0') && (digits.length === 11 || digits.length === 13)) {
+    const sinCero = digits.slice(1);
+    if (sinCero.length === 12) {
+      // Quitar "15" después del código de área (2, 3 o 4 dígitos)
+      if (/^1115\d{8}$/.test(sinCero)) {
+        return `54911${sinCero.slice(4)}`;
+      }
+      if (/^[23]\d{2}15\d{7}$/.test(sinCero)) {
+        return `549${sinCero.slice(0, 3)}${sinCero.slice(5)}`;
+      }
+      if (/^[23]\d{3}15\d{6}$/.test(sinCero)) {
+        return `549${sinCero.slice(0, 4)}${sinCero.slice(6)}`;
+      }
+    }
+    if (sinCero.length === 10) {
+      return `549${sinCero}`;
+    }
+  }
+
+  // Argentina: 10 dígitos sin código de país (ej. 3757465632 / 1155554444)
+  if (digits.length === 10 && !digits.startsWith('54')) {
+    return `549${digits}`;
+  }
+
+  // Argentina: 54 + 10 dígitos sin el 9 de móvil
+  if (digits.length === 12 && digits.startsWith('54') && !digits.startsWith('549')) {
+    return `549${digits.slice(2)}`;
+  }
+
+  return digits;
+}
+
+function buildWhatsAppReplyLink(rawPhone) {
+  const digits = normalizeWhatsAppDigits(rawPhone);
+  return digits.length >= 6 ? `https://wa.me/${digits}` : '';
+}
+
+function buildPlainTextEmail({ nombre, telefono, waLink, email, rubro, consulta, ip, timestamp }) {
+  const lines = [
     'Nueva consulta desde www.rhoma.com.ar',
     '----------------------------------------',
     `Nombre: ${nombre}`,
+    `WhatsApp / Teléfono: ${telefono || 'No informado'}`
+  ];
+
+  if (waLink) {
+    lines.push(`Responder por WhatsApp: ${waLink}`);
+  }
+
+  lines.push(
+    `Email: ${email || 'No informado'}`,
     `Rubro / Plan: ${rubro}`,
     `Fecha (UTC): ${timestamp}`,
     `IP origen: ${ip || 'desconocida'}`,
@@ -71,7 +131,9 @@ function buildPlainTextEmail({ nombre, rubro, consulta, ip, timestamp }) {
     '',
     '----------------------------------------',
     'Enviado desde el formulario web protegido con Cloudflare Turnstile.'
-  ].join('\n');
+  );
+
+  return lines.join('\n');
 }
 
 async function verifyTurnstile({ token, secret, ip }) {
@@ -96,19 +158,24 @@ async function verifyTurnstile({ token, secret, ip }) {
   return { success: Boolean(result && result.success), codes: result?.['error-codes'] || [] };
 }
 
-async function sendViaResend({ apiKey, from, to, subject, text }) {
+async function sendViaResend({ apiKey, from, to, replyTo, subject, text }) {
+  const body = {
+    from: `Rhoma Web <${from}>`,
+    to: [to],
+    subject,
+    text
+  };
+  if (replyTo) {
+    body.reply_to = replyTo;
+  }
+
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({
-      from: `Rhoma Web <${from}>`,
-      to: [to],
-      subject,
-      text
-    })
+    body: JSON.stringify(body)
   });
 
   if (!response.ok) {
@@ -153,6 +220,8 @@ async function handleContactPost(request, env) {
   }
 
   const nombre = cleanSingleLine(data?.nombre, 120);
+  const telefono = cleanSingleLine(data?.telefono, 40);
+  const email = cleanSingleLine(data?.email, 254).toLowerCase();
   const rubro = cleanSingleLine(data?.rubro, 120);
   const consulta = cleanMultiline(data?.consulta, 2500);
   const turnstileToken = cleanSingleLine(data?.turnstileToken, 2048);
@@ -160,6 +229,31 @@ async function handleContactPost(request, env) {
   if (nombre.length < 2) {
     return jsonResponse(
       { ok: false, error: 'Ingresá tu nombre (al menos 2 caracteres).' },
+      400,
+      request
+    );
+  }
+
+  const phoneDigits = telefono.replace(/\D/g, '');
+  if (!telefono && !email) {
+    return jsonResponse(
+      { ok: false, error: 'Completá al menos tu WhatsApp o Teléfono, o tu Correo electrónico, para poder responderte.' },
+      400,
+      request
+    );
+  }
+
+  if (telefono && (phoneDigits.length < 6 || phoneDigits.length > 16)) {
+    return jsonResponse(
+      { ok: false, error: 'Ingresá un número de WhatsApp o Teléfono válido (entre 6 y 16 dígitos).' },
+      400,
+      request
+    );
+  }
+
+  if (email && !isValidEmail(email)) {
+    return jsonResponse(
+      { ok: false, error: 'Ingresá un correo electrónico con formato válido.' },
       400,
       request
     );
@@ -238,9 +332,14 @@ async function handleContactPost(request, env) {
 
   const toEmail = cleanSingleLine(env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL, 254);
   const fromEmail = cleanSingleLine(env.CONTACT_FROM_EMAIL || DEFAULT_FROM_EMAIL, 254);
+  const waLink = telefono ? buildWhatsAppReplyLink(telefono) : '';
+  const validReplyTo = isValidEmail(email) ? email : '';
   const subject = `Nueva consulta web: ${nombre} — ${rubro}`;
   const text = buildPlainTextEmail({
     nombre,
+    telefono,
+    waLink,
+    email,
     rubro,
     consulta,
     ip,
@@ -252,6 +351,7 @@ async function handleContactPost(request, env) {
       apiKey: resendApiKey,
       from: fromEmail,
       to: toEmail,
+      replyTo: validReplyTo,
       subject,
       text
     });

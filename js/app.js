@@ -126,6 +126,8 @@
   const rubroSelect = document.getElementById('rubro');
   const consultaInput = document.getElementById('consulta');
   const nombreInput = document.getElementById('nombre');
+  const telefonoInput = document.getElementById('telefono');
+  const emailInput = document.getElementById('email');
 
   document.querySelectorAll('[data-select-rubro]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -203,22 +205,59 @@
     submitBtn.textContent = isSubmitting ? 'Enviando consulta...' : 'Enviar consulta';
   }
 
+  function isValidEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  function countDigits(value) {
+    return String(value || '').replace(/\D/g, '').length;
+  }
+
   if (form) {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const nombre = nombreInput ? nombreInput.value.trim() : '';
+      const telefono = telefonoInput ? telefonoInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
       const rubro = rubroSelect ? rubroSelect.value.trim() : '';
       const consulta = consultaInput ? consultaInput.value.trim() : '';
       const website = honeypotInput ? honeypotInput.value : '';
 
-      if (nombre.length < 2 || !rubro || consulta.length < 10) {
+      if (nombre.length < 2) {
+        showFormStatus('error', 'Por favor, completá tu Nombre.');
+        if (nombreInput) nombreInput.focus();
+        return;
+      }
+
+      const phoneDigits = countDigits(telefono);
+      if (!telefono && !email) {
         showFormStatus(
           'error',
-          'Por favor, completá tu Nombre, elegí un Rubro y escribí una Consulta (mínimo 10 caracteres).'
+          'Completá al menos tu WhatsApp o Teléfono, o tu Correo electrónico, para poder responderte.'
         );
-        if (nombre.length < 2 && nombreInput) nombreInput.focus();
-        else if (!rubro && rubroSelect) rubroSelect.focus();
+        if (telefonoInput) telefonoInput.focus();
+        return;
+      }
+
+      if (telefono && (phoneDigits < 6 || phoneDigits > 16)) {
+        showFormStatus('error', 'Ingresá un número de WhatsApp o Teléfono válido (mínimo 6 dígitos).');
+        if (telefonoInput) telefonoInput.focus();
+        return;
+      }
+
+      if (email && !isValidEmail(email)) {
+        showFormStatus('error', 'Ingresá un correo electrónico con formato válido (ej: nombre@empresa.com).');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!rubro || consulta.length < 10) {
+        showFormStatus(
+          'error',
+          'Elegí un Rubro y escribí una Consulta (mínimo 10 caracteres).'
+        );
+        if (!rubro && rubroSelect) rubroSelect.focus();
         else if (consultaInput) consultaInput.focus();
         return;
       }
@@ -231,11 +270,12 @@
         return;
       }
 
-      const fallbackWaText = [
-        `Hola Rhoma, soy ${nombre}.`,
-        `Rubro / Plan de interés: ${rubro}.`,
-        `Consulta: ${consulta}`
-      ].join('\n');
+      const fallbackWaLines = [`Hola Rhoma, soy ${nombre}.`];
+      if (telefono) fallbackWaLines.push(`WhatsApp / Teléfono: ${telefono}`);
+      if (email) fallbackWaLines.push(`Email: ${email}`);
+      fallbackWaLines.push(`Rubro / Plan de interés: ${rubro}.`);
+      fallbackWaLines.push(`Consulta: ${consulta}`);
+      const fallbackWaText = fallbackWaLines.join('\n');
 
       setSubmitting(true);
 
@@ -245,6 +285,8 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             nombre,
+            telefono,
+            email,
             rubro,
             consulta,
             website,
