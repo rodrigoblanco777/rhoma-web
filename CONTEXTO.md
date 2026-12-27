@@ -23,8 +23,8 @@ Sitio web institucional y comercial de **Rhoma Estudio Creativo** (`www.rhoma.co
 - **CSS3** vanilla (mobile-first, variables CSS `:root`, Grid y Flexbox, sin frameworks externos).
 - **JavaScript** vanilla ES6+ (liviano, sin dependencias).
 - **Despliegue y backend:** Cloudflare Workers con Static Assets (`wrangler.jsonc`), archivo `_headers` de seguridad y Worker API en `worker/index.js` (`/api/contacto` y `/api/health`).
-- **Anti-spam en formularios:** Cloudflare Turnstile + campo honeypot invisible.
-- **Destino de correo del formulario:** `rodrigo.blanco@rhoma.com.ar`.
+- **Anti-spam en formularios:** Cloudflare Turnstile (Site Key `0x4AAAAAAHEhAMNq-oiSGjyW`) + campo honeypot invisible.
+- **Envío de correo del formulario:** **Resend** (vía secret `RESEND_API_KEY`), elegido para no modificar los registros MX de **Google Workspace** en `rhoma.com.ar`. Remitente: `contacto@rhoma.com.ar` · Destinatario: `rodrigo.blanco@rhoma.com.ar`.
 
 ## 3. Estructura de Archivos
 
@@ -62,9 +62,8 @@ rhoma-web/
 - [x] Agregar las 3 capturas reales de la app de la CCI en `assets/img/` (`cci-1.png`, `cci-2.png`, `cci-3.png`).
 - [x] Configurar el número real de WhatsApp (`5493757465632`) en `index.html` y `js/app.js`.
 - [x] Crear `.assetsignore`, `robots.txt` y `sitemap.xml`.
-- [x] Crear backend `worker/index.js` (`/api/contacto` y `/api/health`) y configurarlo en `wrangler.jsonc`.
-- [ ] **Paso manual en Cloudflare Dashboard (Turnstile):** crear un widget para `rhoma.com.ar` / `www.rhoma.com.ar`, pegar la **Site Key** en `index.html` (`data-sitekey="..."`) y guardar la **Secret Key** como secret `TURNSTILE_SECRET_KEY` del Worker `rhoma-web`.
-- [ ] **Paso manual en Cloudflare Dashboard (Correo → `rodrigo.blanco@rhoma.com.ar`):**
-  - **Opción A (nativa gratuita):** verificar `rodrigo.blanco@rhoma.com.ar` en *Email Routing → Destination addresses* y vincular el binding `EMAIL` (`send_email`) al Worker `rhoma-web` (o descomentar el bloque `send_email` en `wrangler.jsonc`).
-  - **Opción B (Resend):** cargar el secret `RESEND_API_KEY` en *Settings → Variables and Secrets* del Worker (con el dominio `rhoma.com.ar` verificado en Resend).
+- [x] Crear backend `worker/index.js` (`/api/contacto` y `/api/health`) con flujo exclusivo **Resend** y configurarlo en `wrangler.jsonc`.
+- [x] Cargar Site Key real de **Cloudflare Turnstile** (`0x4AAAAAAHEhAMNq-oiSGjyW`) en `index.html`.
+- [x] Definir el envío de correo con **Resend** (`contacto@rhoma.com.ar` → `rodrigo.blanco@rhoma.com.ar`) para preservar los registros MX de Google Workspace en `rhoma.com.ar`.
+- [ ] **Paso manual en Cloudflare Dashboard (Secrets del Worker `rhoma-web`):** en *Settings → Variables and Secrets*, cargar `TURNSTILE_SECRET_KEY` (Secret Key de Turnstile) y `RESEND_API_KEY` (API Key de Resend con `rhoma.com.ar` verificado).
 - [ ] *(Opcional)* Reemplazar `cci-2.png` y `cci-3.png` si se desean ocultar datos visibles (CUIT y correo de prueba).

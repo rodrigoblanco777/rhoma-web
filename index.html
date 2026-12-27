@@ -646,25 +646,15 @@
               ></textarea>
             </div>
 
-            <!-- Contenedor preparado para Cloudflare Turnstile -->
+            <!-- Verificación anti-spam Cloudflare Turnstile -->
             <div class="turnstile-box" aria-label="Verificación de seguridad">
-              <!--
-                En producción, reemplazá REEMPLAZAR_CON_TURNSTILE_SITE_KEY por tu Site Key real
-                y descomentá el script de challenges.cloudflare.com en el <head>.
-              -->
               <div
                 class="cf-turnstile"
                 id="cf-turnstile"
-                data-sitekey="REEMPLAZAR_CON_TURNSTILE_SITE_KEY"
+                data-sitekey="0x4AAAAAAHEhAMNq-oiSGjyW"
                 data-theme="light"
                 data-language="es"
               ></div>
-              <div class="turnstile-placeholder" id="turnstile-placeholder">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-                <span>Protección anti-spam preparada para <strong>Cloudflare Turnstile</strong></span>
-              </div>
             </div>
 
             <button type="submit" class="btn btn--accent btn--block btn--lg" id="form-submit">

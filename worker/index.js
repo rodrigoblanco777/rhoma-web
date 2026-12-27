@@ -117,15 +117,6 @@ async function sendViaResend({ apiKey, from, to, subject, text }) {
   }
 }
 
-async function sendViaCloudflareEmail({ binding, from, to, subject, text }) {
-  await binding.send({
-    from,
-    to,
-    subject: cleanSingleLine(subject, 180),
-    text
-  });
-}
-
 async function handleContactPost(request, env) {
   const origin = request.headers.get('Origin') || '';
   if (origin && !isAllowedOrigin(origin)) {
@@ -190,28 +181,27 @@ async function handleContactPost(request, env) {
     );
   }
 
-  // Fail-closed: exigir configuración de Turnstile y correo en producción
+  // Fail-closed: exigir secrets de Turnstile y Resend en producción
   const turnstileSecret = env.TURNSTILE_SECRET_KEY;
   if (!turnstileSecret) {
     return jsonResponse(
       {
         ok: false,
         code: 'turnstile_not_configured',
-        error: 'El envío directo por correo todavía está terminando de activarse. Mientras tanto podés escribirnos por WhatsApp.'
+        error: 'La verificación de seguridad todavía está terminando de activarse. Mientras tanto podés escribirnos por WhatsApp.'
       },
       503,
       request
     );
   }
 
-  const hasResend = Boolean(env.RESEND_API_KEY);
-  const hasCloudflareEmail = Boolean(env.EMAIL && typeof env.EMAIL.send === 'function');
-  if (!hasResend && !hasCloudflareEmail) {
+  const resendApiKey = env.RESEND_API_KEY;
+  if (!resendApiKey) {
     return jsonResponse(
       {
         ok: false,
         code: 'email_not_configured',
-        error: 'El servicio de correo todavía no está vinculado. Mientras tanto podés escribirnos por WhatsApp.'
+        error: 'El servicio de correo (Resend) todavía no está vinculado. Mientras tanto podés escribirnos por WhatsApp.'
       },
       503,
       request
@@ -258,25 +248,15 @@ async function handleContactPost(request, env) {
   });
 
   try {
-    if (hasResend) {
-      await sendViaResend({
-        apiKey: env.RESEND_API_KEY,
-        from: fromEmail,
-        to: toEmail,
-        subject,
-        text
-      });
-    } else {
-      await sendViaCloudflareEmail({
-        binding: env.EMAIL,
-        from: fromEmail,
-        to: toEmail,
-        subject,
-        text
-      });
-    }
+    await sendViaResend({
+      apiKey: resendApiKey,
+      from: fromEmail,
+      to: toEmail,
+      subject,
+      text
+    });
   } catch (err) {
-    console.error('Error enviando correo de contacto:', err);
+    console.error('Error enviando correo vía Resend:', err);
     return jsonResponse(
       {
         ok: false,
@@ -309,9 +289,7 @@ export default {
         {
           ok: true,
           turnstileConfigured: Boolean(env.TURNSTILE_SECRET_KEY),
-          emailProvider: env.RESEND_API_KEY
-            ? 'resend'
-            : (env.EMAIL && typeof env.EMAIL.send === 'function' ? 'cloudflare_email' : 'none')
+          emailProvider: env.RESEND_API_KEY ? 'resend' : 'none'
         },
         200,
         request

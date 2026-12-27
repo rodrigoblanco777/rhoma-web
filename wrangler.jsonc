@@ -12,15 +12,4 @@
     "CONTACT_TO_EMAIL": "rodrigo.blanco@rhoma.com.ar",
     "CONTACT_FROM_EMAIL": "contacto@rhoma.com.ar"
   }
-  // Opción A (correo nativo gratuito en Cloudflare):
-  // Luego de verificar rodrigo.blanco@rhoma.com.ar en Email Routing -> Destination addresses,
-  // vinculá el binding "EMAIL" desde el Dashboard de Cloudflare o descomentá:
-  // ,"send_email": [
-  //   {
-  //     "name": "EMAIL",
-  //     "destination_address": "rodrigo.blanco@rhoma.com.ar"
-  //   }
-  // ]
-  // Opción B (alternativa con Resend):
-  // Cargá el secret RESEND_API_KEY en Settings -> Variables and Secrets del Worker.
 }
