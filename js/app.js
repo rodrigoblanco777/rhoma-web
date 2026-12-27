@@ -4,18 +4,18 @@
    - Menú móvil accesible y estado de scroll del header
    - Resaltado de sección activa en navegación
    - Preselección de rubro desde planes / Cupo Fundadores
-   - Validación del formulario + integración lista para Cloudflare Turnstile
+   - Validación del formulario, carga dinámica de Cloudflare Turnstile y envío
+     real a /api/contacto (con enlace alternativo a WhatsApp en caso de fallo)
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // Configuración centralizada (reemplazar con el número real de WhatsApp)
+  // Configuración centralizada
   const CONFIG = {
     whatsappNumber: '5493757465632',
     turnstilePlaceholderKey: 'REEMPLAZAR_CON_TURNSTILE_SITE_KEY',
-    // Si más adelante agregás un Cloudflare Worker / Pages Function, indicá la URL acá:
-    formEndpoint: ''
+    formEndpoint: '/api/contacto'
   };
 
   /* 1. Fallback del imagotipo sin inline JS (compatible con CSP estricta) */
@@ -148,34 +148,59 @@
     });
   });
 
-  /* 8. Gestión de Cloudflare Turnstile y formulario de contacto */
+  /* 8. Cloudflare Turnstile + envío real al Worker /api/contacto */
   const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('form-submit');
   const statusEl = document.getElementById('form-status');
   const turnstileEl = document.getElementById('cf-turnstile');
   const turnstilePlaceholder = document.getElementById('turnstile-placeholder');
+  const honeypotInput = document.getElementById('website');
 
-  function isTurnstileConfigured() {
-    if (!turnstileEl) return false;
-    const siteKey = turnstileEl.getAttribute('data-sitekey') || '';
-    return Boolean(siteKey && siteKey !== CONFIG.turnstilePlaceholderKey && window.turnstile);
+  function getConfiguredSiteKey() {
+    if (!turnstileEl) return '';
+    const siteKey = (turnstileEl.getAttribute('data-sitekey') || '').trim();
+    if (!siteKey || siteKey === CONFIG.turnstilePlaceholderKey) return '';
+    return siteKey;
   }
 
-  // Ocultar el aviso de marcador cuando Turnstile real está cargado
-  window.addEventListener('load', () => {
-    if (isTurnstileConfigured() && turnstilePlaceholder) {
+  // Carga automática del script de Turnstile solo cuando existe una Site Key real
+  const activeSiteKey = getConfiguredSiteKey();
+  if (activeSiteKey) {
+    if (turnstilePlaceholder) {
       turnstilePlaceholder.hidden = true;
     }
-  });
+    const existingScript = document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/"]');
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+  }
 
-  function showFormStatus(type, message) {
+  function showFormStatus(type, message, fallbackWaText) {
     if (!statusEl) return;
     statusEl.className = `form__status form__status--${type}`;
     statusEl.textContent = message;
+
+    if (fallbackWaText) {
+      const link = document.createElement('a');
+      link.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(fallbackWaText)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'text-link';
+      link.textContent = ' Enviar por WhatsApp';
+      statusEl.appendChild(link);
+    }
+
     statusEl.hidden = false;
   }
 
-  function buildWhatsAppUrl(text) {
-    return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  function setSubmitting(isSubmitting) {
+    if (!submitBtn) return;
+    submitBtn.disabled = isSubmitting;
+    submitBtn.textContent = isSubmitting ? 'Enviando consulta...' : 'Enviar consulta';
   }
 
   if (form) {
@@ -185,76 +210,83 @@
       const nombre = nombreInput ? nombreInput.value.trim() : '';
       const rubro = rubroSelect ? rubroSelect.value.trim() : '';
       const consulta = consultaInput ? consultaInput.value.trim() : '';
+      const website = honeypotInput ? honeypotInput.value : '';
 
-      if (!nombre || !rubro || !consulta) {
-        showFormStatus('error', 'Por favor, completá Nombre, Rubro y Consulta antes de enviar.');
-        if (!nombre && nombreInput) nombreInput.focus();
+      if (nombre.length < 2 || !rubro || consulta.length < 10) {
+        showFormStatus(
+          'error',
+          'Por favor, completá tu Nombre, elegí un Rubro y escribí una Consulta (mínimo 10 caracteres).'
+        );
+        if (nombre.length < 2 && nombreInput) nombreInput.focus();
         else if (!rubro && rubroSelect) rubroSelect.focus();
-        else if (!consulta && consultaInput) consultaInput.focus();
+        else if (consultaInput) consultaInput.focus();
         return;
       }
 
       const formData = new FormData(form);
-      const turnstileToken = formData.get('cf-turnstile-response');
+      const turnstileToken = String(formData.get('cf-turnstile-response') || '').trim();
 
-      if (isTurnstileConfigured() && !turnstileToken) {
+      if (activeSiteKey && !turnstileToken) {
         showFormStatus('error', 'Completá la verificación de seguridad de Cloudflare Turnstile para continuar.');
         return;
       }
 
-      // Si hay un endpoint backend configurado (Cloudflare Worker / Pages Function)
-      if (CONFIG.formEndpoint) {
-        try {
-          const response = await fetch(CONFIG.formEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              nombre,
-              rubro,
-              consulta,
-              turnstileToken: turnstileToken || ''
-            })
-          });
-
-          if (!response.ok) {
-            throw new Error('No se pudo procesar la solicitud');
-          }
-
-          form.reset();
-          if (window.turnstile) {
-            window.turnstile.reset();
-          }
-          showFormStatus('success', '¡Gracias! Recibimos tu consulta y te vamos a contactar en menos de 24 h hábiles.');
-        } catch (err) {
-          showFormStatus('error', 'Ocurrió un inconveniente al enviar el formulario. Podés escribirnos directo por WhatsApp.');
-        }
-        return;
-      }
-
-      // Modo listo para previsualización / sin backend aún: valida y abre WhatsApp con el mensaje armado
-      const mensajeWhatsApp = [
+      const fallbackWaText = [
         `Hola Rhoma, soy ${nombre}.`,
         `Rubro / Plan de interés: ${rubro}.`,
         `Consulta: ${consulta}`
       ].join('\n');
 
-      showFormStatus(
-        'success',
-        'Consulta validada. Se preparó tu mensaje para enviar por WhatsApp (en producción podés conectar el endpoint de Cloudflare Worker para envío por email).'
-      );
+      setSubmitting(true);
 
-      const waUrl = buildWhatsAppUrl(mensajeWhatsApp);
-      const waLink = document.createElement('a');
-      waLink.href = waUrl;
-      waLink.target = '_blank';
-      waLink.rel = 'noopener noreferrer';
-      waLink.textContent = ' Abrir WhatsApp con mi consulta';
-      waLink.className = 'text-link';
-      if (statusEl) {
-        statusEl.appendChild(waLink);
+      try {
+        const response = await fetch(CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre,
+            rubro,
+            consulta,
+            website,
+            turnstileToken
+          })
+        });
+
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
+
+        if (!response.ok || !payload || !payload.ok) {
+          const errorMsg = (payload && payload.error)
+            ? payload.error
+            : 'No pudimos enviar tu consulta por correo en este momento.';
+          showFormStatus('error', `${errorMsg}`, fallbackWaText);
+          if (window.turnstile) {
+            window.turnstile.reset();
+          }
+          return;
+        }
+
+        form.reset();
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+        showFormStatus(
+          'success',
+          payload.message || `¡Gracias, ${nombre}! Recibimos tu consulta y te respondemos en menos de 24 h hábiles.`
+        );
+      } catch {
+        showFormStatus(
+          'error',
+          'No pudimos conectar con el servidor de correo. Podés enviarla directo:',
+          fallbackWaText
+        );
+      } finally {
+        setSubmitting(false);
       }
-
-      form.reset();
     });
   }
 })();

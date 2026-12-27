@@ -22,42 +22,49 @@ Sitio web institucional y comercial de **Rhoma Estudio Creativo** (`www.rhoma.co
 - **HTML5** semántico, accesible y orientado a SEO local (Puerto Iguazú, Misiones).
 - **CSS3** vanilla (mobile-first, variables CSS `:root`, Grid y Flexbox, sin frameworks externos).
 - **JavaScript** vanilla ES6+ (liviano, sin dependencias).
-- **Seguridad y despliegue:** Cloudflare Pages con archivo `_headers` en la raíz del proyecto.
-- **Anti-spam en formularios:** Cloudflare Turnstile (integrado en el formulario de contacto, listo para insertar la `sitekey` real).
+- **Despliegue y backend:** Cloudflare Workers con Static Assets (`wrangler.jsonc`), archivo `_headers` de seguridad y Worker API en `worker/index.js` (`/api/contacto` y `/api/health`).
+- **Anti-spam en formularios:** Cloudflare Turnstile + campo honeypot invisible.
+- **Destino de correo del formulario:** `rodrigo.blanco@rhoma.com.ar`.
 
 ## 3. Estructura de Archivos
 
 ```text
 rhoma-web/
 ├── CONTEXTO.md          # Reglas obligatorias y guía de marca
-├── _headers             # Cabeceras HTTP de seguridad y caché (Cloudflare Pages)
+├── _headers             # Cabeceras HTTP de seguridad y caché (Cloudflare)
+├── .assetsignore        # Excluye archivos internos de la publicación estática
+├── wrangler.jsonc       # Configuración de Cloudflare Workers + Static Assets + API
+├── robots.txt           # Reglas para buscadores
+├── sitemap.xml          # Mapa del sitio para SEO
 ├── index.html           # Landing one-page institucional y comercial
+├── worker/
+│   └── index.js         # API POST /api/contacto (Turnstile + envío de correo)
 ├── css/
 │   └── estilos.css      # Sistema de diseño minimalista plano B2B
 ├── js/
-│   └── app.js           # Navegación móvil, preselección de rubro, formulario y Turnstile
+│   └── app.js           # Navegación móvil, rubro, Turnstile dinámico y envío a API
 └── assets/
-    └── img/             # Imagotipo y capturas del caso CCI
+    └── img/
         ├── imagotipo.png
+        ├── favicon.png
+        ├── favicon-32x32.png
+        ├── apple-touch-icon.png
         ├── cci-1.png            (captura 1: Inicio & PWA)
         ├── cci-2.png            (captura 2: Credencial QR)
         └── cci-3.png            (captura 3: Portal & Bolsa de Empleo)
 ```
 
-## 4. Arquitectura de Secciones (One-Page)
+## 4. Checklist de Producción
 
-1. **Header fijo:** Imagotipo (`assets/img/imagotipo.png`), menú ancla (`Soluciones`, `Caso CCI`, `Papelería & Merch`, `Nosotros`) y botón naranja `Pedir Diagnóstico`.
-2. **Hero (Rhoma Digital):** Propuesta de transformación digital con sistemas web, herramientas digitales e IA práctica bajo abono mensual claro y soporte local. CTAs: `Agendar diagnóstico gratuito (15 min)` (WhatsApp) y `Ver caso real: CCI`.
-3. **Propuesta de valor:** 3 tarjetas (llave en mano con carga y capacitación, sin inversiones gigantes / abono mensual, respaldo local de más de 15 años).
-4. **Soluciones por Rubro:** 3 planes (*Comercios y Servicios — Presencia Activa*, *Hoteles y Gastronomía — Gestión y Reservas*, *Clubes e Instituciones — Sistema Integral*) + franja destacada `Cupo Fundadores Iguazú (primeros 5 negocios)`.
-5. **Caso de Éxito CCI:** Cámara de Comercio de Iguazú (PWA instalable, credencial QR, portal de socios y bolsa de empleo) con espacio para 3 capturas de celular.
-6. **Rhoma Estudio Creativo (Papelería & Merch):** Bloque con acento naranja para agendas, stickers, tarjetas y merchandising personalizado, con enlace directo a `https://basenegocio.com/catalogo/rhoma-estudiocreativo`.
-7. **Trayectoria (Rhoma Textil) + Formulario de Contacto + Footer:** Breve reseña de los 15 años en Puerto Iguazú, formulario (`Nombre`, `Rubro`, `Consulta`) preparado para Cloudflare Turnstile y footer limpio.
-
-## 5. Checklist Antes de Publicar en Producción
-
+- [x] Dominio `www.rhoma.com.ar` activo y conectado a Cloudflare.
 - [x] Colocar el archivo oficial `assets/img/imagotipo.png`.
+- [x] Generar favicons (`favicon.png`, `favicon-32x32.png`, `apple-touch-icon.png`).
 - [x] Agregar las 3 capturas reales de la app de la CCI en `assets/img/` (`cci-1.png`, `cci-2.png`, `cci-3.png`).
-- [x] Reemplazar el número placeholder de WhatsApp por el número real (`5493757465632`) en `index.html` y `js/app.js`.
-- [ ] Reemplazar `REEMPLAZAR_CON_TURNSTILE_SITE_KEY` en `index.html` por la clave real de Cloudflare Turnstile y descomentar el `<script>` de Turnstile.
-- [ ] Configurar el endpoint backend (Cloudflare Worker / Pages Function) para validar el token `cf-turnstile-response` y enviar el formulario.
+- [x] Configurar el número real de WhatsApp (`5493757465632`) en `index.html` y `js/app.js`.
+- [x] Crear `.assetsignore`, `robots.txt` y `sitemap.xml`.
+- [x] Crear backend `worker/index.js` (`/api/contacto` y `/api/health`) y configurarlo en `wrangler.jsonc`.
+- [ ] **Paso manual en Cloudflare Dashboard (Turnstile):** crear un widget para `rhoma.com.ar` / `www.rhoma.com.ar`, pegar la **Site Key** en `index.html` (`data-sitekey="..."`) y guardar la **Secret Key** como secret `TURNSTILE_SECRET_KEY` del Worker `rhoma-web`.
+- [ ] **Paso manual en Cloudflare Dashboard (Correo → `rodrigo.blanco@rhoma.com.ar`):**
+  - **Opción A (nativa gratuita):** verificar `rodrigo.blanco@rhoma.com.ar` en *Email Routing → Destination addresses* y vincular el binding `EMAIL` (`send_email`) al Worker `rhoma-web` (o descomentar el bloque `send_email` en `wrangler.jsonc`).
+  - **Opción B (Resend):** cargar el secret `RESEND_API_KEY` en *Settings → Variables and Secrets* del Worker (con el dominio `rhoma.com.ar` verificado en Resend).
+- [ ] *(Opcional)* Reemplazar `cci-2.png` y `cci-3.png` si se desean ocultar datos visibles (CUIT y correo de prueba).

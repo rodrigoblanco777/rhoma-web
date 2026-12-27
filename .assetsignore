@@ -1,0 +1,13 @@
+# Archivos y carpetas que no deben publicarse como activos estáticos en Cloudflare Workers
+.git
+.gitignore
+.assetsignore
+.DS_Store
+Thumbs.db
+CONTEXTO.md
+README.md
+*.md
+wrangler.jsonc
+wrangler.toml
+worker/
+node_modules/

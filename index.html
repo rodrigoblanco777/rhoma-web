@@ -8,6 +8,11 @@
   <meta name="description" content="Transformamos negocios en Puerto Iguazú, Misiones con sistemas web, herramientas digitales, IA práctica con abono mensual claro, papelería corporativa y merchandising personalizado. Más de 15 años de trayectoria local.">
   <link rel="canonical" href="https://www.rhoma.com.ar/">
 
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -23,8 +28,7 @@
 
   <link rel="stylesheet" href="css/estilos.css">
 
-  <!-- Cloudflare Turnstile: descomentar en producción junto con el widget del formulario -->
-  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
+  <!-- Cloudflare Turnstile: js/app.js carga automáticamente el script cuando se configura la Site Key real -->
 </head>
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
@@ -599,7 +603,11 @@
             <p class="contact-card__desc">Completá tus datos y te contactamos para coordinar una charla de 15 minutos sin compromiso.</p>
           </div>
 
-          <form class="form" id="contact-form" novalidate>
+          <form class="form" id="contact-form" action="/api/contacto" method="POST" novalidate>
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="website">No completar este campo</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form__group">
               <label for="nombre" class="form__label">Nombre <span aria-hidden="true">*</span></label>
               <input
@@ -666,7 +674,7 @@
             <div class="form__status" id="form-status" role="status" aria-live="polite" hidden></div>
 
             <p class="form__note">
-              ¿Preferís respuesta inmediata?
+              Se envía directo a <strong>rodrigo.blanco@rhoma.com.ar</strong>. ¿Preferís respuesta inmediata?
               <a
                 href="https://wa.me/5493757465632?text=Hola%20Rhoma%2C%20quiero%20hacer%20una%20consulta."
                 target="_blank"
