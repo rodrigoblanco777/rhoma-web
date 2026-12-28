@@ -11,3 +11,4 @@ wrangler.jsonc
 wrangler.toml
 worker/
 node_modules/
+demo/

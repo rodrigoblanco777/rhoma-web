@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhoma Estudio Creativo — Presentación Comercial B2B</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1E3F5A;
+      --navy-deep: #142C40;
+      --navy-soft: #2E5676;
+      --navy-tint: #EBF0F4;
+      --orange: #E76829;
+      --orange-tint: #FDF1EA;
+      --white: #FFFFFF;
+      --bg-soft: #F4F7F9;
+      --border: #D5E0E8;
+      --border-light: #E6EDF2;
+      --ink: #132534;
+      --muted: #566B7C;
+      --muted-light: #8A9BA8;
+      --alert-bg: #FCF4F2;
+      --alert-border: #EBC5BC;
+      --alert-accent: #C94A29;
+      --wa-green: #1F8A4C;
+      --wa-tint: #EAF6EF;
+      --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      user-select: none;
+    }
+
+    /* Fullscreen 16:9 Stage */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F202E;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100vw, 177.7778vh);
+      height: min(100vh, 56.25vw);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    /* When aspect ratio is exactly 16:9 (e.g. 1920x1080), fill seamlessly */
+    @media (aspect-ratio: 16/9) {
+      .deck {
+        width: 100vw;
+        height: 100vh;
+      }
+    }
+
+    /* Individual Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 4.4% 5.4% 5.8%;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(28px);
+      transition:
+        opacity 0.55s var(--ease-arch),
+        transform 0.55s var(--ease-arch),
+        visibility 0.55s linear;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .slide.is-prev {
+      transform: translateX(-28px);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    .slide--soft {
+      background: var(--bg-soft);
+    }
+
+    /* Subtle architectural grid background for Cover */
+    .slide--grid {
+      background-color: var(--white);
+      background-image:
+        linear-gradient(to right, rgba(30, 63, 90, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 63, 90, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Brand Bar Top */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      margin-bottom: 2.2%;
+    }
+
+    .slide-top__brand {
+      height: clamp(32px, 3.6vw, 54px);
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .slide-top__brand--cover {
+      height: clamp(46px, 5vw, 76px);
+    }
+
+    .slide-top__meta {
+      font-family: var(--font-body);
+      font-size: clamp(10px, 0.78vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75em;
+      font-family: var(--font-body);
+      font-size: clamp(10px, 0.76vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.85%;
+    }
+
+    .kicker::before {
+      content: '';
+      display: inline-block;
+      width: clamp(18px, 1.8vw, 28px);
+      height: 2.5px;
+      background: var(--orange);
+      border-radius: 1px;
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 2.55vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      max-width: 24ch;
+    }
+
+    .slide-title--wide {
+      max-width: 100%;
+      font-size: clamp(24px, 2.3vw, 44px);
+      text-wrap: balance;
+    }
+
+    .slide-header {
+      flex-shrink: 0;
+      margin-bottom: 2.6%;
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Subtle corner brand stamp on inner slides */
+    .corner-brand {
+      height: clamp(22px, 2.1vw, 34px);
+      width: auto;
+      opacity: 0.9;
+    }
+
+    /* ========================
+       SCENE 1 — COVER
+       ======================== */
+    .cover-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 4.5%;
+      align-items: center;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(30px, 3.35vw, 64px);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 4.5%;
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(15px, 1.45vw, 27px);
+      line-height: 1.35;
+      color: var(--orange);
+      letter-spacing: -0.01em;
+      padding-left: 1.1em;
+      border-left: 4px solid var(--orange);
+      max-width: 30ch;
+    }
+
+    .cover-diagram {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-diagram svg {
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      overflow: visible;
+    }
+
+    @keyframes waterlinePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waterlinePulse 3.2s ease-in-out infinite;
+    }
+
+    .svg-pulse--delay {
+      animation-delay: 1.4s;
+    }
+
+    /* ========================
+       SCENE 2 — PROBLEM CARDS
+       ======================== */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2%;
+      height: 100%;
+      max-height: 54vh;
+      align-items: stretch;
+    }
+
+    .problem-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8% 7.5%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      opacity: 0.24;
+      transform: translateY(14px);
+      filter: grayscale(0.65);
+      transition:
+        opacity 0.55s var(--ease-arch),
+        transform 0.55s var(--ease-arch),
+        border-color 0.45s var(--ease-arch),
+        background-color 0.45s var(--ease-arch),
+        filter 0.45s var(--ease-arch);
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--border);
+      border-radius: 5px 5px 0 0;
+      transition: background-color 0.45s var(--ease-arch);
+    }
+
+    .problem-card.is-lit {
+      opacity: 1;
+      transform: translateY(0);
+      filter: grayscale(0);
+      border-color: var(--alert-border);
+      background: var(--alert-bg);
+    }
+
+    .problem-card.is-lit::before {
+      background: var(--alert-accent);
+    }
+
+    .problem-card.is-focus {
+      border-color: var(--orange);
+    }
+
+    .problem-card.is-focus::before {
+      background: var(--orange);
+    }
+
+    .problem-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10%;
+    }
+
+    .problem-card__icon {
+      width: clamp(46px, 4.4vw, 76px);
+      height: clamp(46px, 4.4vw, 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      border: 1px solid var(--alert-border);
+      border-radius: 6px;
+      color: var(--alert-accent);
+    }
+
+    .problem-card.is-focus .problem-card__icon {
+      color: var(--orange);
+      border-color: rgba(231, 104, 41, 0.45);
+    }
+
+    .problem-card__icon svg {
+      width: 58%;
+      height: 58%;
+    }
+
+    .problem-card__num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(13px, 1.1vw, 20px);
+      color: var(--alert-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .problem-card__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(18px, 1.6vw, 30px);
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 5%;
+    }
+
+    .problem-card__desc {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(13px, 1.05vw, 20px);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .problem-card__meter {
+      margin-top: 10%;
+      padding-top: 6%;
+      border-top: 1px solid rgba(30, 63, 90, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meter-label {
+      font-size: clamp(10px, 0.72vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--alert-accent);
+      white-space: nowrap;
+    }
+
+    .meter-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(30, 63, 90, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter-bar__fill {
+      height: 100%;
+      width: 0%;
+      background: var(--alert-accent);
+      border-radius: 99px;
+      transition: width 0.85s var(--ease-arch) 0.15s;
+    }
+
+    .problem-card.is-lit .meter-bar__fill {
+      width: var(--fill, 75%);
+    }
+
+    .step-badge-row {
+      margin-top: 2%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: var(--navy-tint);
+      color: var(--navy);
+      font-size: clamp(10px, 0.72vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ========================
+       SCENE 3 — GLOBAL EDGE
+       ======================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.6%;
+      height: 100%;
+      max-height: 58vh;
+      align-items: stretch;
+    }
+
+    .compare-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4.5% 5%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .compare-panel--rhoma {
+      border-color: var(--navy);
+      border-top: 5px solid var(--orange);
+    }
+
+    .compare-panel--legacy {
+      border-top: 5px solid #9AAAB7;
+    }
+
+    .compare-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3%;
+    }
+
+    .compare-panel__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(16px, 1.45vw, 27px);
+      color: var(--navy);
+    }
+
+    .compare-panel--legacy .compare-panel__title {
+      color: #4E6375;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(12px, 0.95vw, 17px);
+      white-space: nowrap;
+    }
+
+    .metric-pill--slow {
+      background: #EEF2F5;
+      color: #5D7080;
+    }
+
+    .metric-pill--fast {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .compare-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .compare-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 31vh;
+    }
+
+    .load-track {
+      margin-top: 3.5%;
+    }
+
+    .load-track__labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(11px, 0.8vw, 14px);
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .load-track__rail {
+      position: relative;
+      height: 10px;
+      background: #E8EEF2;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .load-track__bar {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .load-track__bar--slow {
+      width: 18%;
+      background: #8B9AA6;
+    }
+
+    .slide.is-active .load-track__bar--slow {
+      animation: loadSlow 4.8s cubic-bezier(0.35, 0.05, 0.65, 0.95) infinite;
+    }
+
+    .load-track__bar--fast {
+      width: 100%;
+      background: var(--orange);
+    }
+
+    .slide.is-active .load-track__bar--fast {
+      animation: loadFast 4.8s var(--ease-arch) infinite;
+    }
+
+    @keyframes loadSlow {
+      0% { width: 4%; }
+      20% { width: 22%; }
+      45% { width: 28%; }
+      68% { width: 52%; }
+      88% { width: 69%; }
+      100% { width: 72%; }
+    }
+
+    @keyframes loadFast {
+      0% { width: 6%; }
+      18% { width: 100%; }
+      92% { width: 100%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes dashMoveFast {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes dashMoveSlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .slide.is-active .edge-stream {
+      stroke-dasharray: 8 10;
+      animation: dashMoveFast 0.95s linear infinite;
+    }
+
+    .slide.is-active .legacy-stream {
+      stroke-dasharray: 5 7;
+      animation: dashMoveSlow 3.4s linear infinite;
+    }
+
+    .compare-footer {
+      margin-top: 3.5%;
+      padding-top: 3%;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: clamp(11px, 0.85vw, 15px);
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .ssl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--wa-tint);
+      color: var(--wa-green);
+      font-weight: 700;
+      font-size: clamp(10px, 0.72vw, 13px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ========================
+       SCENE 4 — SECURITY FLOW
+       ======================== */
+    .flow-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .flow-svg-line-wrap {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 32%;
+      height: 6px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .flow-track-bg {
+      position: absolute;
+      inset: 0;
+      background: #DCE5EC;
+      border-radius: 99px;
+    }
+
+    .flow-track-energy {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      background: var(--orange);
+      border-radius: 99px;
+      transition: width 0.7s var(--ease-arch);
+    }
+
+    .flow-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.82fr 1.1fr 1.2fr 1.1fr 0.85fr;
+      gap: 1.6%;
+      align-items: start;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.45s var(--ease-arch), transform 0.45s var(--ease-arch);
+    }
+
+    .flow-node__circle {
+      position: relative;
+      width: clamp(72px, 7.2vw, 128px);
+      height: clamp(72px, 7.2vw, 128px);
+      border-radius: 50%;
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-light);
+      margin-bottom: 10%;
+      transition:
+        border-color 0.5s var(--ease-arch),
+        background-color 0.5s var(--ease-arch),
+        color 0.5s var(--ease-arch),
+        transform 0.5s var(--ease-arch);
+    }
+
+    .flow-node__circle svg {
+      width: 48%;
+      height: 48%;
+    }
+
+    .flow-node__tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(9px, 0.7vw, 12px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6%;
+      transition: all 0.45s var(--ease-arch);
+    }
+
+    .flow-node__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(14px, 1.18vw, 22px);
+      line-height: 1.2;
+      color: var(--muted-light);
+      margin-bottom: 5%;
+      transition: color 0.45s var(--ease-arch);
+    }
+
+    .flow-node__desc {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(11px, 0.88vw, 16px);
+      line-height: 1.45;
+      color: var(--muted-light);
+      max-width: 24ch;
+      opacity: 0.45;
+      transition: color 0.45s var(--ease-arch), opacity 0.45s var(--ease-arch);
+    }
+
+    /* Node sub-detail pills (Vault / Blocked bot / DKIM) */
+    .flow-extra {
+      margin-top: 8%;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-soft);
+      color: var(--muted-light);
+      font-size: clamp(10px, 0.72vw, 13px);
+      font-weight: 600;
+      opacity: 0.3;
+      transform: translateY(6px);
+      transition: all 0.5s var(--ease-arch) 0.15s;
+    }
+
+    .flow-extra svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Active states */
+    .flow-node.is-ready .flow-node__circle {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .flow-node.is-ready .flow-node__title {
+      color: var(--navy);
+    }
+
+    .flow-node.is-ready .flow-node__desc {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .flow-node.is-active .flow-node__circle {
+      border-color: var(--orange);
+      background: var(--navy);
+      color: var(--white);
+      transform: scale(1.06);
+    }
+
+    .flow-node.is-active .flow-node__tag {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .flow-node.is-active .flow-node__title {
+      color: var(--navy);
+    }
+
+    .flow-node.is-active .flow-node__desc {
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .flow-node.is-active .flow-extra {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flow-node.is-active .flow-extra--vault {
+      background: var(--navy-tint);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .flow-node.is-active .flow-extra--block {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+      color: var(--alert-accent);
+    }
+
+    .flow-node.is-active .flow-extra--dkim {
+      background: var(--orange-tint);
+      border-color: rgba(231, 104, 41, 0.5);
+      color: var(--navy);
+    }
+
+    .flow-node.is-active .flow-extra--ok {
+      background: var(--wa-tint);
+      border-color: rgba(31, 138, 76, 0.4);
+      color: var(--wa-green);
+    }
+
+    .flow-node.is-passed .flow-node__circle {
+      border-color: var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      transform: scale(1);
+    }
+
+    .flow-node.is-passed .flow-node__tag {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .flow-node.is-passed .flow-node__title {
+      color: var(--navy);
+    }
+
+    .flow-node.is-passed .flow-node__desc {
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .flow-node.is-passed .flow-extra {
+      opacity: 0.9;
+      transform: translateY(0);
+    }
+
+    .flow-node.is-done-final .flow-node__circle {
+      border-color: var(--wa-green);
+      background: var(--wa-green);
+      color: var(--white);
+    }
+
+    .flow-node.is-done-final .flow-node__tag {
+      background: var(--wa-green);
+      border-color: var(--wa-green);
+      color: var(--white);
+    }
+
+    /* Step indicator dots inside Scene 4 footer */
+    .flow-caption-bar {
+      margin-top: 3.5%;
+      padding: 1.3% 2%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .flow-caption-bar__text {
+      font-size: clamp(12px, 0.96vw, 17px);
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .flow-caption-bar__text strong {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* ========================
+       SCENE 5 — EMAIL TO WHATSAPP
+       ======================== */
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 5%;
+      align-items: center;
+      height: 100%;
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6vw;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1vw;
+      padding: 1.2vw 1.3vw;
+      border-left: 3.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .benefit-item--accent {
+      border-left-color: var(--orange);
+      background: var(--orange-tint);
+    }
+
+    .benefit-item--wa {
+      border-left-color: var(--wa-green);
+      background: var(--wa-tint);
+    }
+
+    .benefit-item__num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(13px, 1vw, 18px);
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .benefit-item__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(14px, 1.15vw, 21px);
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .benefit-item__desc {
+      font-size: clamp(12px, 0.9vw, 16px);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Simulated Email Window */
+    .mail-frame {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mail-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4% 2.8%;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .mail-chrome__dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mail-chrome__dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .mail-chrome__dots span:first-child {
+      background: var(--orange);
+    }
+
+    .mail-chrome__label {
+      font-size: clamp(10px, 0.72vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mail-card {
+      margin: 2.6%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3.4% 4.2%;
+    }
+
+    .mail-subject-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 3%;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 3%;
+    }
+
+    .mail-subject {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(15px, 1.3vw, 24px);
+      color: var(--navy);
+    }
+
+    .mail-time {
+      font-size: clamp(10px, 0.74vw, 13px);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .mail-meta {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 3.5%;
+    }
+
+    .mail-avatar {
+      width: clamp(38px, 3.2vw, 54px);
+      height: clamp(38px, 3.2vw, 54px);
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(14px, 1.1vw, 20px);
+    }
+
+    .mail-sender {
+      font-size: clamp(12px, 0.92vw, 16px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mail-sender-sub {
+      font-size: clamp(11px, 0.8vw, 14px);
+      color: var(--muted);
+    }
+
+    .verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background: var(--navy-tint);
+      border: 1px solid rgba(30, 63, 90, 0.22);
+      color: var(--navy);
+      border-radius: 4px;
+      font-size: clamp(10px, 0.7vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .mail-data-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 2.6% 3%;
+      margin-bottom: 3.2%;
+    }
+
+    .mail-data-item small {
+      display: block;
+      font-size: clamp(9px, 0.65vw, 11px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-bottom: 3px;
+    }
+
+    .mail-data-item span {
+      font-size: clamp(11px, 0.85vw, 15px);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .mail-quote {
+      font-size: clamp(12px, 0.95vw, 17px);
+      line-height: 1.5;
+      color: var(--ink);
+      padding-left: 14px;
+      border-left: 3px solid var(--border);
+      margin-bottom: 4.2%;
+    }
+
+    .mail-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(12px, 0.95vw, 17px);
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-demo--wa {
+      position: relative;
+      background: var(--wa-green);
+      color: var(--white);
+      flex: 1.35;
+      min-width: 240px;
+    }
+
+    .btn-demo--wa .one-click-tag {
+      background: var(--orange);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: clamp(9px, 0.68vw, 12px);
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    .btn-demo--reply {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--navy);
+      flex: 0.85;
+      min-width: 150px;
+    }
+
+    .mail-footnote {
+      margin-top: 2.2%;
+      font-size: clamp(10px, 0.75vw, 13px);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ========================
+       SCENE 6 — SCALABILITY & CLOSE
+       ======================== */
+    .close-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.88fr;
+      gap: 3%;
+      height: 100%;
+      max-height: 58vh;
+      align-items: stretch;
+    }
+
+    .scale-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 4.5% 5%;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 4%;
+      align-items: center;
+    }
+
+    .scale-flow {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 14px;
+    }
+
+    .scale-step-base {
+      background: var(--navy);
+      color: var(--white);
+      padding: 4.5% 5.5%;
+      border-radius: 5px;
+    }
+
+    .scale-step-base small {
+      display: block;
+      font-size: clamp(9px, 0.68vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 5px;
+    }
+
+    .scale-step-base strong {
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.32vw, 24px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .scale-arrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--orange);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(11px, 0.8vw, 14px);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-left: 8px;
+    }
+
+    .scale-modules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .module-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: clamp(12px, 0.9vw, 16px);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .module-chip svg {
+      width: 18px;
+      height: 18px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .iguazu-proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--orange-tint);
+      border: 1px solid rgba(231, 104, 41, 0.35);
+      border-radius: 4px;
+      font-size: clamp(11px, 0.82vw, 15px);
+      font-weight: 600;
+      color: var(--navy);
+      width: fit-content;
+    }
+
+    .iguazu-proof-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .qr-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .qr-frame {
+      padding: 7px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 196px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 36vh;
+      object-fit: contain;
+      border-radius: 7px;
+    }
+
+    .qr-caption {
+      margin-top: 10px;
+      font-size: clamp(10px, 0.72vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Closing Brand Card */
+    .closing-card {
+      position: relative;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--orange);
+      border-radius: 6px;
+      padding: 8% 8.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .closing-card__logo {
+      width: 78%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .closing-card__rule {
+      width: 56px;
+      height: 4px;
+      background: var(--orange);
+      margin: 8% 0 6%;
+    }
+
+    .closing-card__url {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(20px, 2vw, 38px);
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 5%;
+    }
+
+    .closing-card__phrase {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(14px, 1.08vw, 20px);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: none;
+    }
+
+    .closing-card__foot {
+      margin-top: 8%;
+      padding-top: 5%;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(10px, 0.78vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .closing-card__dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* ========================
+       HUD CONTROLS & PROGRESS
+       ======================== */
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(30, 63, 90, 0.1);
+      z-index: 20;
+      transition: opacity 0.25s ease;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: var(--orange);
+      transition: width 0.5s var(--ease-arch);
+    }
+
+    .hud {
+      position: absolute;
+      right: 2.2%;
+      bottom: 2.2%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hud-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      padding: 0 6px;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .hud-steps {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 6px;
+      border-left: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .hud-steps:empty {
+      display: none;
+    }
+
+    .hud-step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background-color 0.3s ease, width 0.3s ease;
+    }
+
+    .hud-step-dot.is-active {
+      width: 16px;
+      border-radius: 99px;
+      background: var(--orange);
+    }
+
+    .hud-step-dot.is-done {
+      background: var(--navy);
+    }
+
+    .hud-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      background: var(--navy-tint);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .hud-btn:disabled:hover {
+      background: transparent;
+    }
+
+    .hud-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hud-hint {
+      position: absolute;
+      left: 2.4%;
+      bottom: 2.6%;
+      z-index: 30;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-light);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.25s ease;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    /* Clean Recording Mode (Key: H) */
+    body.is-clean .hud,
+    body.is-clean .hud-hint,
+    body.is-clean .progress-track {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    /* Reduced motion safety */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="deck" id="deck" role="region" aria-label="Presentación comercial Rhoma Estudio Creativo">
+
+      <!-- ============================================================
+           ESCENA 1 — PORTADA DE IMPACTO
+           ============================================================ -->
+      <section class="slide slide--grid is-active" data-slide="0" data-max-step="0" aria-label="Escena 1: Portada">
+        <header class="slide-top">
+          <img src="../assets/img/imagotipo.png" alt="Rhoma Estudio Creativo" class="slide-top__brand slide-top__brand--cover" />
+          <span class="slide-top__meta">Ingeniería Web · B2B</span>
+        </header>
+
+        <div class="cover-grid">
+          <div>
+            <div class="kicker">Presentación ejecutiva</div>
+            <h1 class="cover-title">Por qué dos páginas web que se ven parecidas no rinden igual</h1>
+            <p class="cover-subtitle">Ingeniería web moderna vs. plantillas tradicionales</p>
+          </div>
+
+          <div class="cover-diagram" aria-label="Diagrama de iceberg: diseño visible arriba y arquitectura Rhoma debajo">
+            <svg viewBox="0 0 560 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle deep blueprint background below waterline -->
+              <rect x="28" y="168" width="504" height="278" rx="4" fill="#1E3F5A" fill-opacity="0.045" />
+
+              <!-- Blueprint grid lines below waterline -->
+              <line x1="28" y1="238" x2="532" y2="238" stroke="#1E3F5A" stroke-opacity="0.08" stroke-width="1" />
+              <line x1="28" y1="308" x2="532" y2="308" stroke="#1E3F5A" stroke-opacity="0.08" stroke-width="1" />
+              <line x1="28" y1="378" x2="532" y2="378" stroke="#1E3F5A" stroke-opacity="0.08" stroke-width="1" />
+
+              <!-- Above waterline iceberg tip (Design) -->
+              <polygon points="210,168 280,52 350,168" fill="#FFFFFF" stroke="#1E3F5A" stroke-width="2.5" stroke-linejoin="round" />
+              <polygon points="280,52 350,168 292,168" fill="#EBF0F4" />
+              <!-- Minimal browser wireframe inside tip -->
+              <line x1="256" y1="126" x2="304" y2="126" stroke="#E76829" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="246" y1="142" x2="314" y2="142" stroke="#1E3F5A" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+              <line x1="254" y1="154" x2="306" y2="154" stroke="#1E3F5A" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Below waterline monumental geometric base (Rhoma Architecture) -->
+              <polygon points="210,168 350,168 424,254 378,392 280,432 178,384 134,250" fill="#1E3F5A" stroke="#1E3F5A" stroke-width="2" stroke-linejoin="round" />
+              <!-- Geometric flat facet for architectural depth (no gradients) -->
+              <polygon points="280,168 350,168 424,254 378,392 280,432" fill="#163046" />
+              <!-- Internal structural orange nodes & trusses (cleanly framing labels) -->
+              <polyline points="178,242 280,210 382,242" stroke="#E76829" stroke-width="2" stroke-opacity="0.85" fill="none" />
+              <polyline points="205,314 280,290 356,314" stroke="#E76829" stroke-width="1.8" stroke-opacity="0.65" fill="none" />
+              <line x1="280" y1="168" x2="280" y2="204" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5" />
+              <line x1="280" y1="392" x2="280" y2="418" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5" />
+              <circle cx="280" cy="210" r="5" fill="#E76829" />
+              <circle cx="280" cy="290" r="4.5" fill="#FFFFFF" />
+              <circle cx="178" cy="242" r="4" fill="#E76829" />
+              <circle cx="382" cy="242" r="4" fill="#E76829" />
+              <circle cx="205" cy="314" r="3.5" fill="#FFFFFF" fill-opacity="0.82" />
+              <circle cx="356" cy="314" r="3.5" fill="#FFFFFF" fill-opacity="0.82" />
+              <circle cx="280" cy="374" r="14" stroke="#E76829" stroke-width="2" fill="#1E3F5A" />
+              <path d="M274 374L278.5 378.5L287 369.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Crisp Waterline -->
+              <line x1="16" y1="168" x2="544" y2="168" stroke="#E76829" stroke-width="2.5" stroke-dasharray="8 6" />
+              <circle cx="134" cy="168" r="4" fill="#E76829" class="svg-pulse" />
+              <circle cx="426" cy="168" r="4" fill="#E76829" class="svg-pulse svg-pulse--delay" />
+
+              <!-- Callout Top: Lo que todos ven -->
+              <line x1="322" y1="98" x2="404" y2="68" stroke="#1E3F5A" stroke-width="1.5" />
+              <circle cx="322" cy="98" r="3.5" fill="#1E3F5A" />
+              <text x="412" y="64" font-family="Montserrat, sans-serif" font-weight="700" font-size="14" fill="#1E3F5A">Lo que todos ven</text>
+              <text x="412" y="84" font-family="Inter, sans-serif" font-weight="500" font-size="13" fill="#566B7C">(Diseño)</text>
+
+              <!-- Callout Bottom: Lo que protege y vende -->
+              <line x1="400" y1="286" x2="438" y2="286" stroke="#E76829" stroke-width="2" />
+              <circle cx="400" cy="286" r="3.5" fill="#E76829" />
+              <text x="444" y="274" font-family="Montserrat, sans-serif" font-weight="700" font-size="14" fill="#1E3F5A">Lo que protege</text>
+              <text x="444" y="294" font-family="Montserrat, sans-serif" font-weight="700" font-size="14" fill="#1E3F5A">y vende</text>
+              <text x="444" y="316" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#E76829">Arquitectura Rhoma</text>
+
+              <!-- Minimal Left Label: Surface / Depth -->
+              <text x="28" y="156" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1.6" fill="#566B7C">SUPERFICIE</text>
+              <text x="28" y="190" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1.6" fill="#E76829">INGENIERÍA</text>
+
+              <!-- Internal minimal captions positioned cleanly between truss rows -->
+              <text x="280" y="264" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="1.3" fill="#FFFFFF" fill-opacity="0.92">RED GLOBAL · SEGURIDAD</text>
+              <text x="280" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="1.3" fill="#FFFFFF" fill-opacity="0.86">VELOCIDAD · CONVERSIÓN</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ESCENA 2 — EL PROBLEMA DE LAS PLANTILLAS COMUNES (2 sub-pasos)
+           ============================================================ -->
+      <section class="slide slide--soft" data-slide="1" data-max-step="2" aria-label="Escena 2: El problema">
+        <header class="slide-top">
+          <div class="kicker" style="margin-bottom:0;">Diagnóstico</div>
+          <img src="../assets/img/imagotipo.png" alt="Rhoma" class="corner-brand" />
+        </header>
+
+        <div class="slide-header">
+          <h2 class="slide-title slide-title--wide">El costo oculto de una plantilla básica</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="cards-3">
+            <!-- Card 1 -->
+            <article class="problem-card is-lit is-focus" data-step-show="0">
+              <div>
+                <div class="problem-card__top">
+                  <div class="problem-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                      <path d="M1.42 9a16 16 0 0 1 21.16 0" opacity="0.35" />
+                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                      <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="2.5" />
+                      <line x1="3" y1="3" x2="21" y2="21" stroke-width="2" />
+                    </svg>
+                  </div>
+                  <span class="problem-card__num">01</span>
+                </div>
+                <h3 class="problem-card__title">Lenta en señal móvil</h3>
+                <p class="problem-card__desc">Constructores pesados que hacen abandonar al turista o cliente apurado.</p>
+              </div>
+              <div class="problem-card__meter">
+                <span class="meter-label">Espera alta</span>
+                <div class="meter-bar"><div class="meter-bar__fill" style="--fill: 88%;"></div></div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="problem-card" data-step-show="1">
+              <div>
+                <div class="problem-card__top">
+                  <div class="problem-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <line x1="12" y1="8" x2="12" y2="12" stroke-width="2.2" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2.5" />
+                    </svg>
+                  </div>
+                  <span class="problem-card__num">02</span>
+                </div>
+                <h3 class="problem-card__title">Frágil con el tiempo</h3>
+                <p class="problem-card__desc">Plugins que caducan, piden mantenimiento constante o abren puertas a hackeos.</p>
+              </div>
+              <div class="problem-card__meter">
+                <span class="meter-label">Riesgo activo</span>
+                <div class="meter-bar"><div class="meter-bar__fill" style="--fill: 79%;"></div></div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="problem-card" data-step-show="2">
+              <div>
+                <div class="problem-card__top">
+                  <div class="problem-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      <circle cx="19" cy="5" r="3" fill="#C94A29" stroke="#FCF4F2" stroke-width="1.5" />
+                    </svg>
+                  </div>
+                  <span class="problem-card__num">03</span>
+                </div>
+                <h3 class="problem-card__title">Consultas perdidas</h3>
+                <p class="problem-card__desc">Formularios llenos de spam o presupuestos que caen en Correo No Deseado.</p>
+              </div>
+              <div class="problem-card__meter">
+                <span class="meter-label">Ventas en fuga</span>
+                <div class="meter-bar"><div class="meter-bar__fill" style="--fill: 84%;"></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ESCENA 3 — VELOCIDAD EN RED GLOBAL (CLOUDFLARE EDGE)
+           ============================================================ -->
+      <section class="slide slide--soft" data-slide="2" data-max-step="0" aria-label="Escena 3: Velocidad en red global">
+        <header class="slide-top">
+          <div class="kicker" style="margin-bottom:0;">Diferencial · Velocidad</div>
+          <img src="../assets/img/imagotipo.png" alt="Rhoma" class="corner-brand" />
+        </header>
+
+        <div class="slide-header">
+          <h2 class="slide-title slide-title--wide">1. Carga casi instantánea desde la red global</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="compare-grid">
+            <!-- Left: Traditional Hosting -->
+            <div class="compare-panel compare-panel--legacy">
+              <div class="compare-panel__head">
+                <h3 class="compare-panel__title">Hosting tradicional</h3>
+                <span class="metric-pill metric-pill--slow">~5 – 8 seg</span>
+              </div>
+
+              <div class="compare-svg-wrap">
+                <svg viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Distant single server -->
+                  <rect x="24" y="54" width="92" height="102" rx="6" fill="#F4F7F9" stroke="#8B9AA6" stroke-width="2" />
+                  <rect x="38" y="72" width="64" height="14" rx="2" fill="#DCE4EB" />
+                  <rect x="38" y="96" width="64" height="14" rx="2" fill="#DCE4EB" />
+                  <rect x="38" y="120" width="64" height="14" rx="2" fill="#DCE4EB" />
+                  <circle cx="92" cy="79" r="3" fill="#C94A29" />
+                  <text x="70" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#5D7080">1 servidor lejano</text>
+
+                  <!-- Bottleneck line -->
+                  <line x1="116" y1="105" x2="188" y2="105" stroke="#8B9AA6" stroke-width="4" class="legacy-stream" />
+                  <!-- Hourglass / bottleneck symbol -->
+                  <polygon points="196,74 264,74 238,105 264,136 196,136 222,105" fill="#FCF4F2" stroke="#C94A29" stroke-width="2" stroke-linejoin="round" />
+                  <line x1="272" y1="105" x2="344" y2="105" stroke="#8B9AA6" stroke-width="3" class="legacy-stream" />
+                  <text x="230" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#C94A29">CUELLO DE BOTELLA</text>
+
+                  <!-- Phone -->
+                  <rect x="352" y="54" width="76" height="114" rx="10" fill="#FFFFFF" stroke="#8B9AA6" stroke-width="2" />
+                  <rect x="364" y="72" width="52" height="72" rx="2" fill="#EEF2F5" />
+                  <line x1="376" y1="108" x2="404" y2="108" stroke="#8B9AA6" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="390" cy="156" r="3.5" fill="#B6C3CE" />
+                  <text x="390" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#5D7080">Celular del cliente</text>
+                </svg>
+              </div>
+
+              <div class="load-track">
+                <div class="load-track__labels">
+                  <span>Carga con señal móvil</span>
+                  <span>Espera…</span>
+                </div>
+                <div class="load-track__rail">
+                  <div class="load-track__bar load-track__bar--slow"></div>
+                </div>
+              </div>
+
+              <div class="compare-footer">
+                <span>Un único punto de origen · Código pesado</span>
+                <span style="color:#8B9AA6; font-weight:700; font-size:12px;">SIN EDGE</span>
+              </div>
+            </div>
+
+            <!-- Right: Rhoma on Cloudflare Edge -->
+            <div class="compare-panel compare-panel--rhoma">
+              <div class="compare-panel__head">
+                <h3 class="compare-panel__title">Arquitectura Rhoma · Cloudflare</h3>
+                <span class="metric-pill metric-pill--fast">~1 seg</span>
+              </div>
+
+              <div class="compare-svg-wrap">
+                <svg viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Distributed Edge Nodes Constellation -->
+                  <line x1="56" y1="54" x2="132" y2="40" stroke="#1E3F5A" stroke-opacity="0.2" stroke-width="1.5" />
+                  <line x1="56" y1="54" x2="96" y2="108" stroke="#1E3F5A" stroke-opacity="0.2" stroke-width="1.5" />
+                  <line x1="132" y1="40" x2="184" y2="102" stroke="#1E3F5A" stroke-opacity="0.25" stroke-width="1.5" />
+                  <line x1="96" y1="108" x2="184" y2="102" stroke="#1E3F5A" stroke-opacity="0.25" stroke-width="1.5" />
+                  <line x1="54" y1="158" x2="136" y2="168" stroke="#1E3F5A" stroke-opacity="0.2" stroke-width="1.5" />
+                  <line x1="96" y1="108" x2="54" y2="158" stroke="#1E3F5A" stroke-opacity="0.2" stroke-width="1.5" />
+                  <line x1="136" y1="168" x2="184" y2="102" stroke="#1E3F5A" stroke-opacity="0.25" stroke-width="1.5" />
+
+                  <!-- Outer Nodes -->
+                  <circle cx="56" cy="54" r="9" fill="#EBF0F4" stroke="#1E3F5A" stroke-width="1.8" />
+                  <circle cx="132" cy="40" r="9" fill="#EBF0F4" stroke="#1E3F5A" stroke-width="1.8" />
+                  <circle cx="96" cy="108" r="10" fill="#EBF0F4" stroke="#1E3F5A" stroke-width="1.8" />
+                  <circle cx="54" cy="158" r="8" fill="#EBF0F4" stroke="#1E3F5A" stroke-width="1.8" />
+                  <circle cx="136" cy="168" r="9" fill="#EBF0F4" stroke="#1E3F5A" stroke-width="1.8" />
+
+                  <!-- Closest Active Edge Node -->
+                  <circle cx="184" cy="102" r="24" fill="#FDF1EA" stroke="#E76829" stroke-width="2" />
+                  <circle cx="184" cy="102" r="12" fill="#E76829" />
+                  <text x="112" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#1E3F5A">Red de nodos distribuidos</text>
+
+                  <!-- Fast direct energy stream -->
+                  <line x1="208" y1="102" x2="348" y2="102" stroke="#E76829" stroke-width="4" class="edge-stream" />
+                  <polygon points="338,94 352,102 338,110" fill="#E76829" />
+                  <text x="278" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#E76829">CÓDIGO PURO</text>
+
+                  <!-- Phone with instant check + SSL -->
+                  <rect x="352" y="54" width="76" height="114" rx="10" fill="#1E3F5A" stroke="#1E3F5A" stroke-width="2" />
+                  <rect x="361" y="68" width="58" height="80" rx="3" fill="#FFFFFF" />
+                  <!-- Mini clean webpage lines -->
+                  <rect x="369" y="78" width="42" height="12" rx="2" fill="#1E3F5A" />
+                  <rect x="369" y="96" width="34" height="5" rx="2" fill="#E76829" />
+                  <rect x="369" y="106" width="42" height="4" rx="2" fill="#D5E0E8" />
+                  <rect x="369" y="114" width="30" height="4" rx="2" fill="#D5E0E8" />
+                  <circle cx="390" cy="133" r="9" fill="#EAF6EF" />
+                  <path d="M386 133L388.8 135.8L394.5 130" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="390" cy="157" r="3.2" fill="#FFFFFF" fill-opacity="0.45" />
+                  <text x="390" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#1E3F5A">Directo al celular</text>
+                </svg>
+              </div>
+
+              <div class="load-track">
+                <div class="load-track__labels">
+                  <span>Carga con señal móvil</span>
+                  <span style="color: var(--orange); font-weight: 700;">Listo ✓</span>
+                </div>
+                <div class="load-track__rail">
+                  <div class="load-track__bar load-track__bar--fast"></div>
+                </div>
+              </div>
+
+              <div class="compare-footer">
+                <span>Entrega desde el nodo más cercano</span>
+                <span class="ssl-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  SSL activo
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ESCENA 4 — SEGURIDAD INVISIBLE Y SECRETOS ENCRIPTADOS (4 sub-pasos)
+           ============================================================ -->
+      <section class="slide" data-slide="3" data-max-step="4" aria-label="Escena 4: Seguridad bancaria">
+        <header class="slide-top">
+          <div class="kicker" style="margin-bottom:0;">Diferencial · Seguridad</div>
+          <img src="../assets/img/imagotipo.png" alt="Rhoma" class="corner-brand" />
+        </header>
+
+        <div class="slide-header">
+          <h2 class="slide-title slide-title--wide">2. Seguridad bancaria debajo del capó (lo que no se ve)</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="flow-stage">
+            <!-- Horizontal Orange Energy Line -->
+            <div class="flow-svg-line-wrap" aria-hidden="true">
+              <div class="flow-track-bg"></div>
+              <div class="flow-track-energy" id="secEnergyLine"></div>
+            </div>
+
+            <div class="flow-grid" id="secFlow">
+              <!-- Start Node -->
+              <div class="flow-node is-ready" data-node="0">
+                <div class="flow-node__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                </div>
+                <span class="flow-node__tag">Inicio</span>
+                <h3 class="flow-node__title">Consulta web</h3>
+                <p class="flow-node__desc">Un visitante envía un presupuesto desde tu página.</p>
+              </div>
+
+              <!-- Sub-step A: Turnstile -->
+              <div class="flow-node" data-node="1">
+                <div class="flow-node__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="flow-node__tag">Paso A</span>
+                <h3 class="flow-node__title">Visitante Real vs. Bot</h3>
+                <p class="flow-node__desc">Escudo Cloudflare Turnstile: frena robots en silencio, sin semáforos molestos.</p>
+                <div class="flow-extra flow-extra--block">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Bots bloqueados
+                </div>
+              </div>
+
+              <!-- Sub-step B: Worker + Vault -->
+              <div class="flow-node" data-node="2">
+                <div class="flow-node__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                  </svg>
+                </div>
+                <span class="flow-node__tag">Paso B</span>
+                <h3 class="flow-node__title">Servidor Invisible (Worker)</h3>
+                <p class="flow-node__desc">Audita los datos dos veces y lee llaves en una Bóveda Encriptada, nunca expuestas.</p>
+                <div class="flow-extra flow-extra--vault">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Bóveda Encriptada
+                </div>
+              </div>
+
+              <!-- Sub-step C: Resend -->
+              <div class="flow-node" data-node="3">
+                <div class="flow-node__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <span class="flow-node__tag">Paso C</span>
+                <h3 class="flow-node__title">Correo Firmado (Resend)</h3>
+                <p class="flow-node__desc">Sale autenticado (DKIM/SPF) sin mezclar ni exponer el correo corporativo.</p>
+                <div class="flow-extra flow-extra--dkim">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l3.09 1.78L18.5 3.5l.8 3.4L22 9l-1.5 3 1.5 3-2.7 2.1-.8 3.4-3.41-.28L12 22l-3.09-1.78L5.5 20.5l-.8-3.4L2 15l1.5-3L2 9l2.7-2.1.8-3.4 3.41.28L12 2z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  Firma DKIM / SPF
+                </div>
+              </div>
+
+              <!-- Sub-step D: Delivered -->
+              <div class="flow-node" data-node="4">
+                <div class="flow-node__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
+                <span class="flow-node__tag">Entrega</span>
+                <h3 class="flow-node__title">Bandeja segura</h3>
+                <p class="flow-node__desc">Solo clientes reales. Cero spam, cero contraseñas expuestas.</p>
+                <div class="flow-extra flow-extra--ok">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Verificado
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-caption-bar">
+            <span class="flow-caption-bar__text" id="secCaption">Presioná <strong>→</strong> para activar cada capa de protección en secuencia.</span>
+            <span class="step-pill" id="secStepPill">Paso 0 / 4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ESCENA 5 — DE LA WEB AL WHATSAPP EN UN CLIC
+           ============================================================ -->
+      <section class="slide" data-slide="4" data-max-step="0" aria-label="Escena 5: De la web al WhatsApp en un clic">
+        <header class="slide-top">
+          <div class="kicker" style="margin-bottom:0;">Diferencial · Conversión</div>
+          <img src="../assets/img/imagotipo.png" alt="Rhoma" class="corner-brand" />
+        </header>
+
+        <div class="slide-header">
+          <h2 class="slide-title slide-title--wide">3. Diseñada para cerrar ventas, no solo para estar</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="conversion-grid">
+            <div class="benefit-list">
+              <div class="benefit-item benefit-item--accent">
+                <div>
+                  <h3 class="benefit-item__title">Remitente verificado</h3>
+                  <p class="benefit-item__desc">Llega firmado y directo a tu bandeja principal, listo para leer.</p>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div>
+                  <h3 class="benefit-item__title">Respuesta directa</h3>
+                  <p class="benefit-item__desc">Botón “Responder” conectado al correo real del cliente.</p>
+                </div>
+              </div>
+              <div class="benefit-item benefit-item--wa">
+                <div>
+                  <h3 class="benefit-item__title">WhatsApp en 1 clic</h3>
+                  <p class="benefit-item__desc">Abre el chat con el interesado sin tener que agendar el número.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulated Email Card -->
+            <div class="mail-frame" aria-label="Vista simulada del correo recibido con botón de respuesta y WhatsApp en 1 clic">
+              <div class="mail-chrome">
+                <div class="mail-chrome__dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="mail-chrome__label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Bandeja principal · Celular / PC
+                </span>
+              </div>
+
+              <div class="mail-card">
+                <div class="mail-subject-row">
+                  <h3 class="mail-subject">Nueva consulta comercial — Turismo</h3>
+                  <span class="mail-time">Hace 1 min</span>
+                </div>
+
+                <div class="mail-meta">
+                  <div class="mail-avatar">RE</div>
+                  <div>
+                    <div class="mail-sender">contacto@rhoma.com.ar</div>
+                    <div class="mail-sender-sub">Responder a: cliente@empresa.com.ar</div>
+                  </div>
+                  <span class="verified-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Verificado
+                  </span>
+                </div>
+
+                <div class="mail-data-grid">
+                  <div class="mail-data-item">
+                    <small>Cliente</small>
+                    <span>Martín Gómez</span>
+                  </div>
+                  <div class="mail-data-item">
+                    <small>Rubro</small>
+                    <span>Alojamiento / Hotel</span>
+                  </div>
+                  <div class="mail-data-item">
+                    <small>WhatsApp</small>
+                    <span>+54 9 3757 ••• •••</span>
+                  </div>
+                </div>
+
+                <p class="mail-quote">“Hola, queremos renovar la web de nuestras cabañas para recibir consultas y reservas directas desde el celular.”</p>
+
+                <div class="mail-actions">
+                  <div class="btn-demo btn-demo--reply">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 17 4 12 9 7" />
+                      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+                    </svg>
+                    Responder
+                  </div>
+                  <div class="btn-demo btn-demo--wa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    Abrir conversación en WhatsApp
+                    <span class="one-click-tag">1 clic</span>
+                  </div>
+                </div>
+
+                <div class="mail-footnote">
+                  <span>Firma digital DKIM / SPF activa</span>
+                  <span style="color: var(--wa-green); font-weight: 600;">Sin agendar el número →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ESCENA 6 — ESCALABILIDAD COMPROBADA EN IGUAZÚ Y CIERRE
+           ============================================================ -->
+      <section class="slide slide--soft" data-slide="5" data-max-step="0" aria-label="Escena 6: Escalabilidad y cierre">
+        <header class="slide-top">
+          <div class="kicker" style="margin-bottom:0;">Respaldo y visión</div>
+          <span class="slide-top__meta">Puerto Iguazú · Misiones</span>
+        </header>
+
+        <div class="slide-header">
+          <h2 class="slide-title slide-title--wide">Un cimiento listo para crecer con tu empresa</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="close-grid">
+            <!-- Left: Scalability Proof Block -->
+            <div class="scale-card">
+              <div class="scale-flow">
+                <div class="scale-step-base">
+                  <small>Punto de partida</small>
+                  <strong>Empieza como web comercial blindada</strong>
+                </div>
+
+                <div class="scale-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                  Escala sin rehacer la base
+                </div>
+
+                <div class="scale-modules">
+                  <div class="module-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Portales de clientes
+                  </div>
+                  <div class="module-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Catálogos
+                  </div>
+                  <div class="module-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h6v6M15 21h2M21 15v2"/></svg>
+                    Credenciales QR
+                  </div>
+                  <div class="module-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    Sistemas a medida
+                  </div>
+                </div>
+
+                <div class="iguazu-proof-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Validado en producción real en Puerto Iguazú
+                </div>
+              </div>
+
+              <div class="qr-preview">
+                <div class="qr-frame">
+                  <img src="../assets/img/cci-2.png" alt="Credencial QR en producción — Cámara de Comercio Iguazú" />
+                </div>
+                <span class="qr-caption">Caso real · CCI Iguazú</span>
+              </div>
+            </div>
+
+            <!-- Right: Brand Closing Card -->
+            <div class="closing-card">
+              <div>
+                <img src="../assets/img/imagotipo.png" alt="Rhoma Estudio Creativo" class="closing-card__logo" />
+                <div class="closing-card__rule"></div>
+                <div class="closing-card__url">www.rhoma.com.ar</div>
+                <p class="closing-card__phrase">Más de 10 años acompañando empresas locales.<br />Solución llave en mano.</p>
+              </div>
+
+              <div class="closing-card__foot">
+                <span>Puerto Iguazú · Argentina</span>
+                <span class="closing-card__dot" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           HUD DISCRETO & BARRA DE PROGRESO (OCULTABLE CON TECLA H)
+           ============================================================ -->
+      <div class="hud-hint" aria-hidden="true">
+        <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> Avanzar</span>
+        <span><kbd class="kbd">H</kbd> Modo limpio</span>
+        <span><kbd class="kbd">F</kbd> Pantalla completa</span>
+      </div>
+
+      <nav class="hud" aria-label="Controles de presentación">
+        <button class="hud-btn" id="btnPrev" title="Anterior (←)" aria-label="Diapositiva anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="hud-steps" id="hudSteps" aria-hidden="true"></div>
+        <span class="hud-counter" id="hudCounter">01 / 06</span>
+        <button class="hud-btn" id="btnNext" title="Siguiente (→)" aria-label="Siguiente diapositiva">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="hud-btn" id="btnClean" title="Ocultar interfaz (H)" aria-label="Alternar modo grabación limpio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </nav>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnClean = document.getElementById('btnClean');
+      const hudCounter = document.getElementById('hudCounter');
+      const hudSteps = document.getElementById('hudSteps');
+      const progressFill = document.getElementById('progressFill');
+
+      const secEnergyLine = document.getElementById('secEnergyLine');
+      const secCaption = document.getElementById('secCaption');
+      const secStepPill = document.getElementById('secStepPill');
+      const secNodes = Array.from(document.querySelectorAll('#secFlow .flow-node'));
+
+      const problemCards = Array.from(document.querySelectorAll('.problem-card'));
+
+      const maxSteps = slides.map(s => Number(s.dataset.maxStep || 0));
+      const totalStates = maxSteps.reduce((acc, m) => acc + (m + 1), 0);
+
+      let currentSlide = 0;
+      let currentStep = 0;
+
+      const secCaptions = [
+        'Presioná <strong>→</strong> para activar cada capa de protección en secuencia.',
+        '<strong>Sub-paso A:</strong> Cloudflare Turnstile filtra robots en silencio antes de enviar.',
+        '<strong>Sub-paso B:</strong> El Worker valida dos veces y usa llaves en Bóveda Encriptada.',
+        '<strong>Sub-paso C:</strong> Resend firma el correo (DKIM/SPF) sin tocar tu correo corporativo.',
+        '<strong>Protección completa:</strong> Flujo blindado de punta a punta directo a tu bandeja.'
+      ];
+
+      function computeGlobalIndex(slideIdx, stepIdx) {
+        let count = 0;
+        for (let i = 0; i < slideIdx; i++) {
+          count += maxSteps[i] + 1;
+        }
+        return count + stepIdx;
+      }
+
+      function updateScene2() {
+        problemCards.forEach((card, idx) => {
+          const lit = currentSlide === 1 && idx <= currentStep;
+          const focus = currentSlide === 1 && idx === currentStep;
+          card.classList.toggle('is-lit', lit);
+          card.classList.toggle('is-focus', focus);
+        });
+      }
+
+      function positionFlowLine() {
+        const lineWrap = document.querySelector('.flow-svg-line-wrap');
+        const stage = document.querySelector('.flow-stage');
+        if (!lineWrap || !stage || secNodes.length < 2) return;
+        const stageRect = stage.getBoundingClientRect();
+        if (stageRect.width === 0 || stageRect.height === 0) return;
+
+        const firstCircle = secNodes[0].querySelector('.flow-node__circle').getBoundingClientRect();
+        const lastCircle = secNodes[secNodes.length - 1].querySelector('.flow-node__circle').getBoundingClientRect();
+
+        const centerY = firstCircle.top + firstCircle.height / 2 - stageRect.top;
+        const startX = firstCircle.left + firstCircle.width / 2 - stageRect.left;
+        const endX = lastCircle.left + lastCircle.width / 2 - stageRect.left;
+
+        lineWrap.style.top = `${centerY - 3}px`;
+        lineWrap.style.left = `${startX}px`;
+        lineWrap.style.right = 'auto';
+        lineWrap.style.width = `${Math.max(0, endX - startX)}px`;
+
+        const s = currentSlide === 3 ? currentStep : 0;
+        const targetCircle = secNodes[Math.min(s, secNodes.length - 1)].querySelector('.flow-node__circle').getBoundingClientRect();
+        const targetX = targetCircle.left + targetCircle.width / 2 - stageRect.left;
+        const span = Math.max(1, endX - startX);
+        const pct = s === 0 ? 0 : Math.min(100, Math.max(0, ((targetX - startX) / span) * 100));
+        if (secEnergyLine) {
+          secEnergyLine.style.width = `${pct}%`;
+        }
+      }
+
+      function updateScene4() {
+        const s = currentSlide === 3 ? currentStep : 0;
+        secNodes.forEach((node, idx) => {
+          node.classList.remove('is-active', 'is-passed', 'is-ready', 'is-done-final');
+          if (idx === 0) {
+            node.classList.add(s === 0 ? 'is-ready' : 'is-passed');
+          } else if (idx < s) {
+            node.classList.add('is-passed');
+          } else if (idx === s && s > 0) {
+            if (idx === 4) {
+              node.classList.add('is-active', 'is-done-final');
+            } else {
+              node.classList.add('is-active');
+            }
+          }
+        });
+        if (secCaption) {
+          secCaption.innerHTML = secCaptions[Math.min(s, secCaptions.length - 1)];
+        }
+        if (secStepPill) {
+          secStepPill.textContent = `Paso ${s} / 4`;
+        }
+        requestAnimationFrame(positionFlowLine);
+      }
+
+      function renderHud() {
+        const num = String(currentSlide + 1).padStart(2, '0');
+        const tot = String(slides.length).padStart(2, '0');
+        hudCounter.textContent = `${num} / ${tot}`;
+
+        const ms = maxSteps[currentSlide];
+        hudSteps.innerHTML = '';
+        if (ms > 0) {
+          for (let i = 0; i <= ms; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'hud-step-dot';
+            if (i < currentStep) dot.classList.add('is-done');
+            if (i === currentStep) dot.classList.add('is-active');
+            hudSteps.appendChild(dot);
+          }
+        }
+
+        const isFirst = currentSlide === 0 && currentStep === 0;
+        const isLast = currentSlide === slides.length - 1 && currentStep === maxSteps[slides.length - 1];
+        btnPrev.disabled = isFirst;
+        btnNext.disabled = isLast;
+
+        const gIdx = computeGlobalIndex(currentSlide, currentStep);
+        const pct = ((gIdx + 1) / totalStates) * 100;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      function render() {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === currentSlide);
+          slide.classList.toggle('is-prev', idx < currentSlide);
+        });
+        updateScene2();
+        updateScene4();
+        renderHud();
+      }
+
+      function next() {
+        if (currentStep < maxSteps[currentSlide]) {
+          currentStep += 1;
+          render();
+        } else if (currentSlide < slides.length - 1) {
+          currentSlide += 1;
+          currentStep = 0;
+          render();
+        }
+      }
+
+      function prev() {
+        if (currentStep > 0) {
+          currentStep -= 1;
+          render();
+        } else if (currentSlide > 0) {
+          currentSlide -= 1;
+          currentStep = maxSteps[currentSlide];
+          render();
+        }
+      }
+
+      function goToSlide(idx, step = 0) {
+        if (idx < 0 || idx >= slides.length) return;
+        currentSlide = idx;
+        currentStep = Math.max(0, Math.min(step, maxSteps[idx]));
+        render();
+      }
+
+      function toggleCleanMode() {
+        document.body.classList.toggle('is-clean');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      btnNext.addEventListener('click', next);
+      btnPrev.addEventListener('click', prev);
+      btnClean.addEventListener('click', toggleCleanMode);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key;
+        if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') {
+          e.preventDefault();
+          next();
+        } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') {
+          e.preventDefault();
+          prev();
+        } else if (k === 'h' || k === 'H') {
+          e.preventDefault();
+          toggleCleanMode();
+        } else if (k === 'f' || k === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (k === 'Home') {
+          e.preventDefault();
+          goToSlide(0, 0);
+        } else if (k === 'End') {
+          e.preventDefault();
+          goToSlide(slides.length - 1, maxSteps[slides.length - 1]);
+        } else if (/^[1-6]$/.test(k)) {
+          e.preventDefault();
+          goToSlide(Number(k) - 1, 0);
+        }
+      });
+
+      window.addEventListener('resize', () => requestAnimationFrame(positionFlowLine));
+
+      // Support optional URL parameters: ?slide=1..6&step=0..4&clean=1
+      const params = new URLSearchParams(window.location.search);
+      const qSlide = Number(params.get('slide'));
+      const qStep = Number(params.get('step'));
+      if (Number.isInteger(qSlide) && qSlide >= 1 && qSlide <= slides.length) {
+        currentSlide = qSlide - 1;
+        if (Number.isInteger(qStep) && qStep >= 0) {
+          currentStep = Math.min(qStep, maxSteps[currentSlide]);
+        }
+      }
+      if (params.get('clean') === '1') {
+        document.body.classList.add('is-clean');
+      }
+
+      // Expose lightweight helper for automated verification / console control
+      window.RhomaDeck = { next, prev, goToSlide, toggleCleanMode, getState: () => ({ currentSlide, currentStep }) };
+
+      render();
+      // Re-run flow line alignment after fonts settle
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => requestAnimationFrame(positionFlowLine));
+      }
+    })();
+  </script>
+</body>
+</html>
